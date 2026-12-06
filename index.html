@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0b0d12">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<title>Piercing Studio Pro</title>
+<style>
+:root{--bg:#0b0d12;--sf:#131720;--el:#1b212e;--in:#0f131a;--bd:#262e3f;--bd2:#343f56;--tx:#f3f5f8;--mu:#98a2b3;--dim:#667085;--gold:#d4af37;--goldS:rgba(212,175,55,.14);--em:#10b981;--emS:rgba(16,185,129,.14);--rd:#ef4444;--rdS:rgba(239,68,68,.14);--wn:#f59e0b;--wnS:rgba(245,158,11,.14);--bl:#3b82f6;--blS:rgba(59,130,246,.14);--nav:64px}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html,body{background:var(--bg);color:var(--tx);font:15px/1.45 -apple-system,"Segoe UI",Roboto,Arial,sans-serif;overflow-x:hidden}
+.hd{position:sticky;top:0;z-index:40;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:calc(env(safe-area-inset-top,0px) + 8px) 14px 8px;background:rgba(11,13,18,.95);border-bottom:1px solid var(--bd)}
+.brand{display:flex;align-items:center;gap:10px}
+.logo{width:36px;height:36px;border-radius:10px;background:linear-gradient(135deg,var(--gold),#9a7b1c);color:#0b0d12;font-weight:800;display:flex;align-items:center;justify-content:center}
+.pill-ok{display:flex;align-items:center;gap:6px;font-size:11px;color:var(--em)}
+.pill-ok i{width:7px;height:7px;border-radius:50%;background:var(--em)}
+main{max-width:1000px;margin:0 auto;padding:14px 14px calc(var(--nav) + env(safe-area-inset-bottom,0px) + 28px)}
+.nav{position:fixed;left:0;right:0;bottom:0;z-index:45;height:calc(var(--nav) + env(safe-area-inset-bottom,0px));padding-bottom:env(safe-area-inset-bottom,0px);display:grid;grid-template-columns:repeat(5,1fr);background:rgba(19,23,32,.97);border-top:1px solid var(--bd)}
+.nb{background:none;border:0;color:var(--mu);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;font-size:11px;font-weight:600;position:relative}
+.nb svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.nb.on{color:var(--gold)}
+.nb.on:after{content:"";position:absolute;top:0;width:30px;height:3px;border-radius:0 0 4px 4px;background:var(--gold)}
+h1{font-size:21px;letter-spacing:-.02em}
+.sub{font-size:13px;color:var(--mu)}
+.ph{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;margin-bottom:14px}
+.card{background:var(--sf);border:1px solid var(--bd);border-radius:12px;padding:14px;margin-bottom:14px}
+.ch{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px;font-weight:700}
+.kpis{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-bottom:14px}
+@media(min-width:720px){.kpis{grid-template-columns:repeat(4,1fr)}.g2{display:grid;grid-template-columns:1fr 1fr;gap:14px}}
+.kpi{background:var(--sf);border:1px solid var(--bd);border-radius:12px;padding:12px}
+.kpi small{display:block;font-size:12px;color:var(--mu)}
+.kpi b{font-size:20px;letter-spacing:-.02em}
+.gold{color:var(--gold)}.em{color:var(--em)}.rd{color:var(--rd)}.wn{color:var(--wn)}.mu{color:var(--mu)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:10px 14px;border-radius:8px;font:600 13px inherit;border:1px solid transparent;cursor:pointer;white-space:nowrap;background:var(--gold);color:#0b0d12}
+.btn.sec{background:var(--el);color:var(--tx);border-color:var(--bd2)}
+.btn.dg{background:var(--rdS);color:var(--rd);border-color:rgba(239,68,68,.3)}
+.btn.ok{background:var(--em);color:#062118}
+.btn.sm{padding:6px 10px;font-size:12px}
+.btn:active{transform:scale(.98)}
+.row{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
+.pills{display:flex;gap:6px;overflow-x:auto;padding-bottom:2px}
+.pill{padding:6px 12px;border-radius:99px;font:600 12px inherit;background:var(--sf);color:var(--mu);border:1px solid var(--bd);white-space:nowrap}
+.pill.on{background:var(--goldS);color:var(--gold);border-color:var(--gold)}
+.input{width:100%;background:var(--in);border:1px solid var(--bd);color:var(--tx);border-radius:8px;padding:10px 12px;font:inherit;font-size:14px;outline:none}
+.input:focus{border-color:var(--gold)}
+.fgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.fg{display:flex;flex-direction:column;gap:4px}.fg.full,.chk{grid-column:1/-1}
+.fg label{font-size:12px;font-weight:600;color:var(--mu)}
+.chk{display:flex;align-items:center;gap:9px;padding:10px 12px;background:var(--in);border:1px solid var(--bd);border-radius:8px;font-size:13px}
+.chk input{width:17px;height:17px;accent-color:var(--gold)}
+.bd{display:inline-block;padding:3px 8px;border-radius:6px;font-size:11px;font-weight:700;text-transform:uppercase}
+.b-programada{background:var(--blS);color:var(--bl)}.b-confirmada{background:var(--goldS);color:var(--gold)}.b-completada{background:var(--emS);color:var(--em)}.b-cancelada{background:var(--rdS);color:var(--rd)}.b-warn{background:var(--wnS);color:var(--wn)}.b-n{background:var(--el);color:var(--mu)}
+.list{display:flex;flex-direction:column;gap:10px}
+.it{background:var(--el);border:1px solid var(--bd);border-radius:12px;padding:12px;display:flex;flex-direction:column;gap:8px}
+.it .t{display:flex;justify-content:space-between;gap:10px;align-items:flex-start}
+.it b.n{font-size:15px}
+.meta{font-size:12px;color:var(--mu);display:flex;flex-wrap:wrap;gap:4px 10px}
+.acts{display:flex;flex-wrap:wrap;gap:6px;justify-content:flex-end;border-top:1px solid var(--bd);padding-top:8px}
+.cnt{display:inline-flex;align-items:center;gap:8px;background:var(--in);border:1px solid var(--bd);padding:3px 8px;border-radius:8px;font-weight:700}
+.cnt button{width:28px;height:28px;border-radius:6px;border:1px solid var(--bd2);background:var(--el);color:var(--tx);font-size:16px;font-weight:700}
+.bar{display:flex;height:10px;border-radius:99px;overflow:hidden;background:var(--in);margin:10px 0}
+.empty{text-align:center;padding:24px 14px;color:var(--mu);font-size:13px;border:1px dashed var(--bd);border-radius:12px}
+.mb{position:fixed;inset:0;z-index:60;background:rgba(0,0,0,.72);display:none;align-items:flex-end;justify-content:center}
+.mb.open{display:flex}
+.mx{width:100%;max-width:600px;max-height:92vh;overflow-y:auto;background:var(--sf);border:1px solid var(--bd2);border-radius:18px 18px 0 0;padding:16px 16px calc(env(safe-area-inset-bottom,0px) + 16px)}
+@media(min-width:640px){.mb{align-items:center;padding:20px}.mx{border-radius:16px}}
+.mh{display:flex;justify-content:space-between;align-items:center;padding-bottom:10px;margin-bottom:12px;border-bottom:1px solid var(--bd);font-weight:700;font-size:16px}
+.mf{display:flex;justify-content:flex-end;gap:10px;margin-top:16px;padding-top:12px;border-top:1px solid var(--bd)}
+#toasts{position:fixed;top:calc(env(safe-area-inset-top,0px) + 64px);left:14px;right:14px;z-index:80;display:flex;flex-direction:column;align-items:center;gap:8px;pointer-events:none}
+.toast{background:var(--el);border:1px solid var(--gold);padding:10px 16px;border-radius:10px;font-size:13px;font-weight:600;max-width:420px;text-align:center}
+.sep{display:flex;justify-content:space-between;font-size:13px;padding:6px 0;border-bottom:1px solid var(--bd)}
+</style>
+</head>
+<body>
+<header class="hd">
+  <div class="brand"><div class="logo">PS</div><div><b>Piercing Studio Pro</b><div class="pill-ok"><i></i>Sin conexión · datos en este teléfono</div></div></div>
+  <button class="btn sec sm" data-a="backup">Datos</button>
+</header>
+<div id="toasts"></div>
+<main id="app"></main>
+<nav class="nav" id="nav"></nav>
+<div class="mb" id="mb"><div class="mx" id="mx"></div></div>
+
+<script>
+/* ===== Estado y almacenamiento ===== */
+var KEY='psp_v1';
+function blank(){return{citas:[],piezas:[],staff:[],movs:[],cur:'$'}}
+function load(){try{var d=JSON.parse(localStorage.getItem(KEY));if(d&&Array.isArray(d.citas)){return Object.assign(blank(),d)}}catch(e){}return blank()}
+var S=load(), tab='dash', per='month', cf='prox', q='', lowOnly=false, fper='month';
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){toast('No se pudo guardar: sin espacio')}}
+var $=function(s){return document.querySelector(s)};
+function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+function uid(){return Date.now().toString(36)+Math.random().toString(36).slice(2,6)}
+function money(n){return esc(S.cur||'$')+(+n||0).toLocaleString('es',{minimumFractionDigits:2,maximumFractionDigits:2})}
+function sum(a){return a.reduce(function(s,m){return s+(+m.monto||0)},0)}
+function pad(n){return String(n).padStart(2,'0')}
+function ymd(d){return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate())}
+function today(){return ymd(new Date())}
+function fdate(f){if(!f)return'';var p=f.split('-');return p[2]+'/'+p[1]+'/'+p[0]}
+function inP(f,p){
+  if(p==='all')return true; if(!f)return false; var t=today();
+  if(p==='today')return f===t;
+  if(p==='month')return f.slice(0,7)===t.slice(0,7);
+  if(p==='week'){var d=new Date(),s=new Date(d);s.setDate(d.getDate()-((d.getDay()+6)%7));var e=new Date(s);e.setDate(s.getDate()+6);return f>=ymd(s)&&f<=ymd(e)}
+  return true}
+function toast(m){var t=document.createElement('div');t.className='toast';t.textContent=m;$('#toasts').appendChild(t);setTimeout(function(){t.remove()},2400)}
+function by(a,id){return a.filter(function(x){return x.id===id})[0]}
+
+/* ===== Modal y formularios ===== */
+function openM(h){$('#mx').innerHTML=h;$('#mb').classList.add('open')}
+function closeM(){$('#mb').classList.remove('open')}
+$('#mb').addEventListener('click',function(e){if(e.target.id==='mb')closeM()});
+function ask(msg,fn){
+  openM('<div class="mh">Confirmar</div><p>'+esc(msg)+'</p><div class="mf"><button class="btn sec" data-a="close">Cancelar</button><button class="btn dg" id="yes">Eliminar</button></div>');
+  $('#yes').onclick=function(){closeM();fn()}}
+function form(title,fields,v,onSave){
+  v=v||{};
+  var h=fields.map(function(x){
+    var val=v[x.k]!=null?v[x.k]:(x.d!=null?x.d:''),i;
+    if(x.t==='check')return'<label class="chk"><input type="checkbox" id="f_'+x.k+'"'+(val?' checked':'')+'> '+x.l+'</label>';
+    if(x.t==='select')i='<select class="input" id="f_'+x.k+'">'+x.o.map(function(o){var a=Array.isArray(o)?o[0]:o,b=Array.isArray(o)?o[1]:o;return'<option value="'+esc(a)+'"'+(String(a)===String(val)?' selected':'')+'>'+esc(b)+'</option>'}).join('')+'</select>';
+    else if(x.t==='area')i='<textarea class="input" id="f_'+x.k+'" rows="2">'+esc(val)+'</textarea>';
+    else i='<input class="input" id="f_'+x.k+'" type="'+(x.t||'text')+'" value="'+esc(val)+'"'+(x.t==='number'?' inputmode="decimal" step="any"':'')+'>';
+    return'<div class="fg'+(x.w?' full':'')+'"><label>'+x.l+(x.r?' *':'')+'</label>'+i+'</div>'}).join('');
+  openM('<div class="mh"><span>'+title+'</span><button class="btn sec sm" data-a="close">✕</button></div><div class="fgrid">'+h+'</div><div class="mf"><button class="btn sec" data-a="close">Cancelar</button><button class="btn" id="sv">Guardar</button></div>');
+  $('#sv').onclick=function(){
+    var o={};
+    for(var j=0;j<fields.length;j++){var x=fields[j],e=$('#f_'+x.k);
+      if(x.t==='check')o[x.k]=e.checked;
+      else if(x.t==='number')o[x.k]=parseFloat(String(e.value).replace(',','.'))||0;
+      else o[x.k]=e.value.trim();
+      if(x.r&&!o[x.k]){toast('Falta: '+x.l);e.focus();return}
+      if(x.t==='number'&&o[x.k]<0){toast('No puede ser negativo: '+x.l);return}}
+    onSave(o);save();closeM();render()}}
+
+/* ===== Catálogos ===== */
+var SERV=['Lóbulo','Helix','Tragus','Antitragus','Daith','Conch','Rook','Industrial','Nostril','Septum','Ceja','Labio','Lengua','Ombligo','Pezón','Dermal','Otro'];
+var MAT=['Titanio ASTM F136','Titanio implante','Acero quirúrgico 316L','Oro 14k','Oro 18k','Niobio','PTFE / Bioflex','Otro'];
+var CATP=['Labret','Aro / Clicker','Barbell','Banana','Circular','Septum','Dermal','Ornamento','Otro'];
+var EST=['programada','confirmada','completada','cancelada'];
+var METODO=['Efectivo','Tarjeta','Transferencia','Otro'];
+var CATM=['Servicio','Joyería','Material y esterilización','Alquiler','Suministros','Publicidad','Otros'];
+
+/* ===== Citas ===== */
+function revert(c){
+  if(!c.applied)return;
+  S.movs=S.movs.filter(function(m){return m.citaId!==c.id});
+  var p=by(S.piezas,c.applied.piezaId);if(p)p.stock=(+p.stock||0)+1;
+  c.applied=null}
+function apply(c){
+  if(c.estado!=='completada'||c.applied)return;
+  var p=c.piezaId?by(S.piezas,c.piezaId):null;
+  if(p)p.stock=Math.max(0,(+p.stock||0)-1);
+  S.movs.push({id:uid(),citaId:c.id,tipo:'ingreso',concepto:'Cita: '+c.cliente+' · '+c.servicio,cat:'Servicio',monto:+c.precio||0,fecha:c.fecha,metodo:'Efectivo',auto:true});
+  c.applied={piezaId:p?p.id:''}}
+function citaFields(){
+  return[
+  {k:'cliente',l:'Cliente',r:1,w:1},{k:'tel',l:'Teléfono',t:'tel'},{k:'fecha',l:'Fecha',t:'date',d:today(),r:1},
+  {k:'hora',l:'Hora',t:'time'},{k:'servicio',l:'Perforación',t:'select',o:SERV},
+  {k:'piezaId',l:'Joya (descuenta stock)',t:'select',o:[['','Sin pieza de stock']].concat(S.piezas.map(function(p){return[p.id,p.nombre+' · stock '+p.stock]}))},
+  {k:'staffId',l:'Piercer',t:'select',o:[['','Sin asignar']].concat(S.staff.map(function(s){return[s.id,s.nombre]}))},
+  {k:'estado',l:'Estado',t:'select',o:EST,d:'programada'},
+  {k:'precio',l:'Precio total',t:'number'},{k:'deposito',l:'Depósito pagado',t:'number'},
+  {k:'notas',l:'Notas (alergias, zona, cuidados)',t:'area',w:1},
+  {k:'mayor',l:'Cliente mayor de edad (o tutor presente)',t:'check'},
+  {k:'consent',l:'Consentimiento informado firmado',t:'check'}]}
+function editCita(id){
+  var c=id?by(S.citas,id):null;
+  form(c?'Editar cita':'Nueva cita',citaFields(),c,function(o){
+    if(c){revert(c);Object.assign(c,o);apply(c)}
+    else{o.id=uid();S.citas.push(o);apply(o)}})}
+function setEst(id,e){var c=by(S.citas,id);if(!c)return;revert(c);c.estado=e;apply(c);save();render();toast('Cita '+e)}
+function citaCard(c){
+  var s=by(S.staff,c.staffId),p=by(S.piezas,c.piezaId),pend=(+c.precio||0)-(+c.deposito||0),a='';
+  if(c.estado==='programada')a+='<button class="btn sec sm" data-a="est" data-i="'+c.id+'" data-v="confirmada">Confirmar</button>';
+  if(c.estado==='programada'||c.estado==='confirmada')a+='<button class="btn ok sm" data-a="est" data-i="'+c.id+'" data-v="completada">Completar</button><button class="btn sec sm" data-a="est" data-i="'+c.id+'" data-v="cancelada">Cancelar</button>';
+  if(c.estado==='completada'||c.estado==='cancelada')a+='<button class="btn sec sm" data-a="est" data-i="'+c.id+'" data-v="programada">Reabrir</button>';
+  if(c.tel)a+='<a class="btn sec sm" style="text-decoration:none" href="tel:'+esc(c.tel)+'">Llamar</a>';
+  a+='<button class="btn sec sm" data-a="editcita" data-i="'+c.id+'">Editar</button><button class="btn dg sm" data-a="delcita" data-i="'+c.id+'">Borrar</button>';
+  return'<div class="it"><div class="t"><div><b class="n">'+esc(c.cliente)+'</b><div class="meta"><span>'+fdate(c.fecha)+(c.hora?' · '+esc(c.hora):'')+'</span><span>'+esc(c.servicio)+'</span>'+(s?'<span>Piercer: '+esc(s.nombre)+'</span>':'')+(p?'<span>Joya: '+esc(p.nombre)+'</span>':'')+'</div></div><span class="bd b-'+c.estado+'">'+c.estado+'</span></div>'
+  +'<div class="meta"><span>Total '+money(c.precio)+'</span>'+(c.deposito?'<span>Depósito '+money(c.deposito)+'</span><span class="'+(pend>0?'wn':'em')+'">Pendiente '+money(Math.max(0,pend))+'</span>':'')+(c.consent?'':'<span class="bd b-warn">Sin consentimiento</span>')+(c.mayor?'':'<span class="bd b-warn">Edad sin confirmar</span>')+'</div>'
+  +(c.notas?'<div class="meta">'+esc(c.notas)+'</div>':'')+'<div class="acts">'+a+'</div></div>'}
+function citasList(){
+  var t=today(),L=S.citas.filter(function(c){
+    if(cf==='prox')return(c.estado==='programada'||c.estado==='confirmada');
+    if(cf==='todas')return true;return c.estado===cf});
+  if(q){var k=q.toLowerCase();L=L.filter(function(c){return(c.cliente+' '+c.tel+' '+c.servicio).toLowerCase().indexOf(k)>-1})}
+  L.sort(function(a,b){var x=(a.fecha||'')+(a.hora||''),y=(b.fecha||'')+(b.hora||'');return cf==='prox'?(x<y?-1:1):(x<y?1:-1)});
+  return L.length?'<div class="list">'+L.map(citaCard).join('')+'</div>':'<div class="empty">No hay citas aquí. Pulsa «Nueva cita» para crear una.</div>'}
+
+/* ===== Inventario ===== */
+function editPieza(id){
+  var p=id?by(S.piezas,id):null;
+  form(p?'Editar pieza':'Nueva pieza',[
+   {k:'nombre',l:'Nombre / modelo',r:1,w:1},{k:'cat',l:'Tipo',t:'select',o:CATP},{k:'mat',l:'Material',t:'select',o:MAT},
+   {k:'medida',l:'Medida (ej. 1.2 x 8 mm)'},{k:'color',l:'Color / piedra'},
+   {k:'stock',l:'Stock',t:'number',d:0},{k:'min',l:'Aviso de stock mínimo',t:'number',d:2},
+   {k:'costo',l:'Costo unitario',t:'number'},{k:'precio',l:'Precio de venta',t:'number'}],p,function(o){
+    if(p)Object.assign(p,o);else{o.id=uid();S.piezas.push(o)}})}
+function low(p){return(+p.stock||0)<=(+p.min||0)}
+function pCard(p){
+  return'<div class="it"><div class="t"><div><b class="n">'+esc(p.nombre)+'</b><div class="meta"><span>'+esc(p.cat)+'</span><span>'+esc(p.mat)+'</span>'+(p.medida?'<span>'+esc(p.medida)+'</span>':'')+(p.color?'<span>'+esc(p.color)+'</span>':'')+'</div></div>'+(low(p)?'<span class="bd b-warn">Stock bajo</span>':'')+'</div>'
+  +'<div class="meta"><span>Costo '+money(p.costo)+'</span><span>Venta '+money(p.precio)+'</span><span class="em">Margen '+money((+p.precio||0)-(+p.costo||0))+'</span></div>'
+  +'<div class="acts" style="justify-content:space-between;align-items:center"><div class="cnt"><button data-a="stk" data-i="'+p.id+'" data-v="-1">−</button><span>'+(+p.stock||0)+'</span><button data-a="stk" data-i="'+p.id+'" data-v="1">+</button></div><div style="display:flex;gap:6px"><button class="btn sec sm" data-a="editp" data-i="'+p.id+'">Editar</button><button class="btn dg sm" data-a="delp" data-i="'+p.id+'">Borrar</button></div></div></div>'}
+function pList(){
+  var L=S.piezas.slice();
+  if(lowOnly)L=L.filter(low);
+  if(q){var k=q.toLowerCase();L=L.filter(function(p){return(p.nombre+' '+p.cat+' '+p.mat+' '+p.medida+' '+p.color).toLowerCase().indexOf(k)>-1})}
+  L.sort(function(a,b){return a.nombre.localeCompare(b.nombre)});
+  return L.length?'<div class="list">'+L.map(pCard).join('')+'</div>':'<div class="empty">No hay piezas. Añade tu primera joya al inventario.</div>'}
+
+/* ===== Equipo ===== */
+function editStaff(id){
+  var s=id?by(S.staff,id):null;
+  form(s?'Editar persona':'Nueva persona',[
+   {k:'nombre',l:'Nombre',r:1,w:1},{k:'rol',l:'Rol',t:'select',o:['Piercer','Aprendiz','Recepción','Otro']},
+   {k:'tel',l:'Teléfono',t:'tel'},{k:'com',l:'Comisión sobre sus citas (%)',t:'number',d:50,w:1}],s,function(o){
+    if(o.com>100)o.com=100;
+    if(s)Object.assign(s,o);else{o.id=uid();S.staff.push(o)}})}
+function staffStats(s,p){
+  var cs=S.citas.filter(function(c){return c.staffId===s.id&&c.estado==='completada'&&inP(c.fecha,p)});
+  var tot=sum(cs.map(function(c){return{monto:c.precio}}));
+  return{n:cs.length,tot:tot,com:tot*(+s.com||0)/100}}
+function staffList(){
+  if(!S.staff.length)return'<div class="empty">Aún no hay equipo. Añade piercers para asignarles citas y calcular comisiones.</div>';
+  return'<div class="list">'+S.staff.map(function(s){var t=staffStats(s,per);
+    return'<div class="it"><div class="t"><div><b class="n">'+esc(s.nombre)+'</b><div class="meta"><span>'+esc(s.rol)+'</span>'+(s.tel?'<span>'+esc(s.tel)+'</span>':'')+'<span>Comisión '+(+s.com||0)+'%</span></div></div></div>'
+    +'<div class="meta"><span>Citas completadas: '+t.n+'</span><span>Facturado '+money(t.tot)+'</span><span class="gold">Comisión '+money(t.com)+'</span></div>'
+    +'<div class="acts"><button class="btn sec sm" data-a="edits" data-i="'+s.id+'">Editar</button><button class="btn dg sm" data-a="dels" data-i="'+s.id+'">Borrar</button></div></div>'}).join('')+'</div>'}
+
+/* ===== Finanzas ===== */
+function editMov(id){
+  var m=id?by(S.movs,id):null;
+  form(m?'Editar movimiento':'Nuevo movimiento',[
+   {k:'tipo',l:'Tipo',t:'select',o:[['ingreso','Ingreso'],['gasto','Gasto']]},{k:'fecha',l:'Fecha',t:'date',d:today(),r:1},
+   {k:'concepto',l:'Concepto',r:1,w:1},{k:'monto',l:'Monto',t:'number',r:1},{k:'cat',l:'Categoría',t:'select',o:CATM},
+   {k:'metodo',l:'Método de pago',t:'select',o:METODO}],m,function(o){
+    if(m)Object.assign(m,o);else{o.id=uid();S.movs.push(o)}})}
+function totals(p){
+  var M=S.movs.filter(function(m){return inP(m.fecha,p)}),
+  inc=sum(M.filter(function(m){return m.tipo==='ingreso'})),gas=sum(M.filter(function(m){return m.tipo==='gasto'})),
+  com=S.staff.reduce(function(s,x){return s+staffStats(x,p).com},0);
+  return{M:M,inc:inc,gas:gas,com:com,net:inc-gas-com}}
+function movList(M){
+  M=M.slice().sort(function(a,b){return(b.fecha||'')<(a.fecha||'')?-1:1});
+  return M.length?'<div class="list">'+M.map(function(m){
+    return'<div class="it"><div class="t"><div><b class="n">'+esc(m.concepto)+'</b><div class="meta"><span>'+fdate(m.fecha)+'</span><span>'+esc(m.cat)+'</span><span>'+esc(m.metodo)+'</span>'+(m.auto?'<span class="bd b-n">Automático</span>':'')+'</div></div><b class="'+(m.tipo==='ingreso'?'em':'rd')+'">'+(m.tipo==='ingreso'?'+':'−')+money(m.monto)+'</b></div>'
+    +(m.auto?'':'<div class="acts"><button class="btn sec sm" data-a="editm" data-i="'+m.id+'">Editar</button><button class="btn dg sm" data-a="delm" data-i="'+m.id+'">Borrar</button></div>')+'</div>'}).join('')+'</div>':'<div class="empty">Sin movimientos en este periodo.</div>'}
+
+/* ===== Vistas ===== */
+function pills(cur,act,opts){return'<div class="pills">'+opts.map(function(o){return'<button class="pill'+(cur===o[0]?' on':'')+'" data-a="'+act+'" data-v="'+o[0]+'">'+o[1]+'</button>'}).join('')+'</div>'}
+var PER=[['today','Hoy'],['week','Semana'],['month','Mes'],['all','Todo']];
+function search(ph){return'<input class="input" id="q" placeholder="'+ph+'" value="'+esc(q)+'" style="margin-bottom:12px">'}
+function vDash(){
+  var t=totals(per),n=S.citas.filter(function(c){return inP(c.fecha,per)&&c.estado!=='cancelada'}).length;
+  var up=S.citas.filter(function(c){return(c.estado==='programada'||c.estado==='confirmada')&&c.fecha>=today()}).sort(function(a,b){return((a.fecha||'')+(a.hora||''))<((b.fecha||'')+(b.hora||''))?-1:1}).slice(0,5);
+  var lw=S.piezas.filter(low);
+  return'<div class="ph"><div><h1>Panel</h1><div class="sub">Resumen del estudio</div></div>'+pills(per,'per',PER)+'</div>'
+  +'<div class="kpis"><div class="kpi"><small>Citas</small><b>'+n+'</b></div><div class="kpi"><small>Ingresos</small><b class="em">'+money(t.inc)+'</b></div><div class="kpi"><small>Gastos</small><b class="rd">'+money(t.gas)+'</b></div><div class="kpi"><small>Neto del estudio</small><b class="gold">'+money(t.net)+'</b></div></div>'
+  +'<div class="row"><button class="btn" data-a="editcita">+ Nueva cita</button><button class="btn sec" data-a="editp">+ Pieza</button><button class="btn sec" data-a="editm">+ Movimiento</button></div>'
+  +'<div class="g2"><div class="card"><div class="ch"><span>Próximas citas</span><button class="btn sec sm" data-a="tab" data-v="citas">Ver todas</button></div>'+(up.length?'<div class="list">'+up.map(citaCard).join('')+'</div>':'<div class="empty">No hay citas pendientes.</div>')+'</div>'
+  +'<div class="card"><div class="ch"><span>Alertas de stock</span><button class="btn sec sm" data-a="tab" data-v="stock">Inventario</button></div>'+(lw.length?'<div class="list">'+lw.map(function(p){return'<div class="it"><div class="t"><b class="n">'+esc(p.nombre)+'</b><span class="bd b-warn">Quedan '+(+p.stock||0)+'</span></div></div>'}).join('')+'</div>':'<div class="empty">Todo el inventario está por encima del mínimo.</div>')+'</div></div>'}
+function vCitas(){
+  return'<div class="ph"><div><h1>Citas</h1><div class="sub">Agenda y estado de cada cliente</div></div><button class="btn" data-a="editcita">+ Nueva cita</button></div>'
+  +pills(cf,'cf',[['prox','Próximas'],['completada','Completadas'],['cancelada','Canceladas'],['todas','Todas']])+'<div style="height:10px"></div>'+search('Buscar cliente, teléfono o perforación')+'<div id="list">'+citasList()+'</div>'}
+function vStock(){
+  var val=S.piezas.reduce(function(s,p){return s+(+p.stock||0)*(+p.costo||0)},0),un=S.piezas.reduce(function(s,p){return s+(+p.stock||0)},0);
+  return'<div class="ph"><div><h1>Inventario</h1><div class="sub">Joyería y material</div></div><button class="btn" data-a="editp">+ Pieza</button></div>'
+  +'<div class="kpis"><div class="kpi"><small>Modelos</small><b>'+S.piezas.length+'</b></div><div class="kpi"><small>Unidades</small><b>'+un+'</b></div><div class="kpi"><small>Valor a costo</small><b class="gold">'+money(val)+'</b></div><div class="kpi"><small>Stock bajo</small><b class="wn">'+S.piezas.filter(low).length+'</b></div></div>'
+  +'<div class="row"><button class="pill'+(lowOnly?' on':'')+'" data-a="low">Solo stock bajo</button></div>'+search('Buscar pieza, material o medida')+'<div id="list">'+pList()+'</div>'}
+function vStaff(){
+  return'<div class="ph"><div><h1>Equipo</h1><div class="sub">Piercers y comisiones</div></div>'+pills(per,'per',PER)+'</div><div class="row"><button class="btn" data-a="edits">+ Persona</button></div><div id="list">'+staffList()+'</div>'}
+function vFin(){
+  var t=totals(per),tot=t.inc||1,pc=Math.min(100,t.com/tot*100),pg=Math.min(100-pc,t.gas/tot*100),pn=Math.max(0,100-pc-pg);
+  var rep=S.staff.map(function(s){var x=staffStats(s,per);return'<div class="sep"><span>'+esc(s.nombre)+' ('+(+s.com||0)+'%)</span><b>'+money(x.com)+'</b></div>'}).join('');
+  return'<div class="ph"><div><h1>Finanzas</h1><div class="sub">Ingresos, gastos y reparto</div></div>'+pills(per,'per',PER)+'</div>'
+  +'<div class="kpis"><div class="kpi"><small>Ingresos</small><b class="em">'+money(t.inc)+'</b></div><div class="kpi"><small>Gastos</small><b class="rd">'+money(t.gas)+'</b></div><div class="kpi"><small>Comisiones equipo</small><b class="gold">'+money(t.com)+'</b></div><div class="kpi"><small>Neto del estudio</small><b class="'+(t.net<0?'rd':'em')+'">'+money(t.net)+'</b></div></div>'
+  +'<div class="card"><div class="ch">Reparto de ingresos</div><div class="bar"><div style="width:'+pc+'%;background:var(--gold)"></div><div style="width:'+pg+'%;background:var(--rd)"></div><div style="width:'+pn+'%;background:var(--em)"></div></div><div class="meta"><span class="gold">■ Comisiones</span><span class="rd">■ Gastos</span><span class="em">■ Neto</span></div>'+(rep?'<div style="margin-top:10px">'+rep+'</div>':'')+'</div>'
+  +'<div class="row"><button class="btn" data-a="editm">+ Movimiento</button></div>'+movList(t.M)}
+
+var VIEWS={dash:vDash,citas:vCitas,stock:vStock,staff:vStaff,fin:vFin};
+var ICON={dash:'<rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/>',
+ citas:'<rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/>',
+ stock:'<path d="M6 3h12l4 6-10 12L2 9z"/><path d="M2 9h20"/>',
+ staff:'<path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.9M16 3.1a4 4 0 0 1 0 7.8"/>',
+ fin:'<circle cx="12" cy="12" r="9"/><path d="M12 7v10M15 9.5c-.5-1-1.600-1.500-3-1.500-1.700 0-3 .8-3 2s1.300 1.700 3 2 3 .8 3 2-1.300 2-3 2c-1.400 0-2.500-.5-3-1.500"/>'};
+var NAMES={dash:'Panel',citas:'Citas',stock:'Stock',staff:'Equipo',fin:'Finanzas'};
+function render(){
+  $('#app').innerHTML=VIEWS[tab]();
+  $('#nav').innerHTML=Object.keys(NAMES).map(function(k){return'<button class="nb'+(k===tab?' on':'')+'" data-a="tab" data-v="'+k+'"><svg viewBox="0 0 24 24">'+ICON[k]+'</svg>'+NAMES[k]+'</button>'}).join('');
+  var s=$('#q');if(s)s.oninput=function(){q=s.value;$('#list').innerHTML=tab==='citas'?citasList():pList()}}
+
+/* ===== Respaldo ===== */
+function backupJSON(){return JSON.stringify({app:'piercing-studio-pro',fecha:new Date().toISOString(),data:S},null,1)}
+function shareBackup(){
+  var json=backupJSON(),name='respaldo-piercing-'+today()+'.json',P=window.Capacitor&&window.Capacitor.Plugins;
+  if(P&&P.Filesystem&&P.Share){
+    P.Filesystem.writeFile({path:name,data:json,directory:'CACHE',encoding:'utf8'}).then(function(r){return P.Share.share({title:'Respaldo del estudio',url:r.uri})}).catch(function(){toast('No se pudo compartir')});return}
+  try{var a=document.createElement('a');a.href=URL.createObjectURL(new Blob([json],{type:'application/json'}));a.download=name;document.body.appendChild(a);a.click();a.remove();toast('Respaldo descargado')}catch(e){copyBackup()}}
+function copyBackup(){
+  var j=backupJSON();
+  if(navigator.clipboard)navigator.clipboard.writeText(j).then(function(){toast('Respaldo copiado')},function(){toast('No se pudo copiar')});else toast('No se pudo copiar')}
+function importData(text){
+  try{var d=JSON.parse(text);d=d.data||d;
+    if(!d||!Array.isArray(d.citas)||!Array.isArray(d.piezas)||!Array.isArray(d.staff)||!Array.isArray(d.movs))throw 0;
+    ask('Esto reemplazará todos los datos actuales por los del respaldo. ¿Continuar?',function(){S=Object.assign(blank(),d);save();render();toast('Datos restaurados')})}
+  catch(e){toast('El archivo no es un respaldo válido')}}
+function backupModal(){
+  openM('<div class="mh"><span>Datos y respaldo</span><button class="btn sec sm" data-a="close">✕</button></div>'
+  +'<p class="sub" style="margin-bottom:10px">Tus datos viven solo en este teléfono. Si borras la app o cambias de móvil, los pierdes: haz respaldos con frecuencia.</p>'
+  +'<div class="row"><button class="btn" data-a="share">Compartir / guardar respaldo</button><button class="btn sec" data-a="copy">Copiar respaldo</button></div>'
+  +'<div class="fg" style="margin-bottom:10px"><label>Restaurar desde archivo .json</label><input class="input" type="file" id="imf" accept=".json,application/json"></div>'
+  +'<div class="fg" style="margin-bottom:10px"><label>…o pega aquí el texto del respaldo</label><textarea class="input" id="imt" rows="3"></textarea><button class="btn sec sm" data-a="imptxt" style="align-self:flex-start;margin-top:6px">Restaurar texto</button></div>'
+  +'<div class="fg" style="margin-bottom:10px"><label>Símbolo de moneda</label><input class="input" id="cur" maxlength="4" value="'+esc(S.cur)+'"></div>'
+  +'<div class="mf" style="justify-content:space-between"><button class="btn dg" data-a="wipe">Borrar todo</button><button class="btn" data-a="savecur">Guardar</button></div>');
+  $('#imf').onchange=function(e){var f=e.target.files[0];if(!f)return;var r=new FileReader();r.onload=function(){importData(r.result)};r.readAsText(f)}}
+
+/* ===== Eventos ===== */
+document.addEventListener('click',function(e){
+  var b=e.target.closest('[data-a]');if(!b)return;
+  var a=b.dataset.a,i=b.dataset.i,v=b.dataset.v;
+  switch(a){
+   case'close':closeM();break;
+   case'tab':tab=v;q='';render();window.scrollTo(0,0);break;
+   case'per':per=v;render();break;
+   case'cf':cf=v;q='';render();break;
+   case'low':lowOnly=!lowOnly;render();break;
+   case'editcita':editCita(i);break;
+   case'est':setEst(i,v);break;
+   case'delcita':ask('¿Eliminar esta cita?',function(){var c=by(S.citas,i);if(c){revert(c);S.citas=S.citas.filter(function(x){return x.id!==i})}save();render()});break;
+   case'editp':editPieza(i);break;
+   case'stk':var p=by(S.piezas,i);if(p){p.stock=Math.max(0,(+p.stock||0)+(+v));save();render()}break;
+   case'delp':ask('¿Eliminar esta pieza del inventario?',function(){S.piezas=S.piezas.filter(function(x){return x.id!==i});S.citas.forEach(function(c){if(c.piezaId===i)c.piezaId=''});save();render()});break;
+   case'edits':editStaff(i);break;
+   case'dels':ask('¿Eliminar a esta persona? Sus citas quedarán sin asignar.',function(){S.staff=S.staff.filter(function(x){return x.id!==i});S.citas.forEach(function(c){if(c.staffId===i)c.staffId=''});save();render()});break;
+   case'editm':editMov(i);break;
+   case'delm':ask('¿Eliminar este movimiento?',function(){S.movs=S.movs.filter(function(x){return x.id!==i});save();render()});break;
+   case'backup':backupModal();break;
+   case'share':shareBackup();break;
+   case'copy':copyBackup();break;
+   case'imptxt':importData($('#imt').value);break;
+   case'savecur':S.cur=($('#cur').value.trim()||'$');save();closeM();render();toast('Moneda guardada');break;
+   case'wipe':ask('Se borrarán TODAS las citas, piezas, equipo y movimientos. No se puede deshacer.',function(){S=blank();save();render();toast('Datos borrados')});break}
+});
+if('serviceWorker' in navigator&&/^https?:/.test(location.protocol)){navigator.serviceWorker.register('sw.js').catch(function(){})}
+render();
+</script>
+</body>
+</html>
