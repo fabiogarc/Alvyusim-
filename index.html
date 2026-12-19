@@ -3,452 +3,411 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <meta name="theme-color" content="#0f172a" />
+  <meta name="theme-color" content="#0d0f14" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-  <title>Piercings con Identidad — Gestión Offline v2</title>
+  <title>Piercings con Identidad • Gestión Offline</title>
   <style>
     :root {
-      --bg: #0b1120;
-      --surface: #111827;
-      --surface-2: #1f2937;
-      --border: #374151;
-      --text: #f9fafb;
-      --muted: #9ca3af;
-      --accent: #10b981;
-      --accent-dark: #059669;
-      --info: #3b82f6;
-      --warn: #f59e0b;
+      --bg-base: #0b0d12;
+      --bg-surface: #131720;
+      --bg-elevated: #1b212e;
+      --bg-input: #0f131a;
+      --border: #262e3f;
+      --border-light: #343f56;
+      --text-main: #f3f5f8;
+      --text-muted: #98a2b3;
+      --text-dim: #667085;
+      --gold: #d4af37;
+      --gold-soft: rgba(212, 175, 55, 0.14);
+      --gold-hover: #e5c14b;
+      --emerald: #10b981;
+      --emerald-soft: rgba(16, 185, 129, 0.14);
       --danger: #ef4444;
+      --danger-soft: rgba(239, 68, 68, 0.14);
+      --warning: #f59e0b;
+      --warning-soft: rgba(245, 158, 11, 0.14);
+      --info: #3b82f6;
+      --info-soft: rgba(59, 130, 246, 0.14);
       --purple: #a855f7;
-      --radius: 12px;
+      --purple-soft: rgba(168, 85, 247, 0.15);
+      --radius-sm: 8px;
+      --radius-md: 12px;
+      --radius-lg: 16px;
+      --shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+      --nav-height: 68px;
+      --header-height: 62px;
     }
-    * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
-    body { background: var(--bg); color: var(--text); padding-bottom: 88px; line-height: 1.45; }
-    header {
-      position: sticky; top: 0; z-index: 20;
-      background: rgba(15, 23, 42, 0.95); backdrop-filter: blur(8px);
+    * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+    html, body {
+      min-height: 100%;
+      background-color: var(--bg-base);
+      color: var(--text-main);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      font-size: 15px;
+      line-height: 1.45;
+      overflow-x: hidden;
+    }
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: var(--bg-base); }
+    ::-webkit-scrollbar-thumb { background: var(--border-light); border-radius: 99px; }
+
+    .app-header {
+      position: sticky; top: 0; z-index: 40; height: var(--header-height);
+      background: rgba(11, 13, 18, 0.94); backdrop-filter: blur(10px);
       border-bottom: 1px solid var(--border);
-      padding: 13px 16px; display: flex; justify-content: space-between; align-items: center;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 0 16px; gap: 10px;
     }
-    header h1 { font-size: 1.02rem; font-weight: 700; letter-spacing: 0.2px; }
-    .badge-offline {
-      font-size: 0.7rem; background: rgba(16, 185, 129, 0.15); color: var(--accent);
-      border: 1px solid rgba(16, 185, 129, 0.35); padding: 2px 8px; border-radius: 999px; font-weight: 600;
+    .brand { display: flex; align-items: center; gap: 10px; min-width: 0; }
+    .brand-icon {
+      width: 36px; height: 36px; border-radius: 10px;
+      background: linear-gradient(135deg, var(--gold), #9a7b1c);
+      color: #0b0d12; display: flex; align-items: center; justify-content: center;
+      font-weight: 800; flex-shrink: 0; font-size: 14px;
     }
-    .header-actions { display: flex; gap: 8px; align-items: center; }
-    main { max-width: 980px; margin: 0 auto; padding: 16px; }
-    .section { display: none; }
-    .section.active { display: block; }
-    .grid-kpi { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin-bottom: 14px; }
-    @media (min-width: 700px) { .grid-kpi { grid-template-columns: repeat(4, 1fr); } }
+    .brand-title { font-weight: 700; font-size: 15px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .offline-pill {
+      display: inline-flex; align-items: center; gap: 6px; font-size: 11px; font-weight: 600;
+      color: var(--emerald); background: var(--emerald-soft);
+      border: 1px solid rgba(16, 185, 129, 0.3); padding: 2px 8px; border-radius: 99px;
+    }
+    .offline-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--emerald); }
+    .header-actions { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
+
+    .app-container { max-width: 1140px; margin: 0 auto; padding: 16px 16px calc(var(--nav-height) + 28px); }
+    .bottom-nav {
+      position: fixed; bottom: 0; left: 0; right: 0; z-index: 45; height: var(--nav-height);
+      background: rgba(19, 23, 32, 0.97); backdrop-filter: blur(12px);
+      border-top: 1px solid var(--border);
+      display: grid; grid-template-columns: repeat(6, 1fr);
+      padding-bottom: env(safe-area-inset-bottom, 0px);
+    }
+    .nav-btn {
+      background: none; border: none; color: var(--text-muted);
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      gap: 3px; font-size: 10px; font-weight: 600; cursor: pointer; position: relative;
+    }
+    .nav-btn svg { width: 19px; height: 19px; stroke-width: 2; }
+    .nav-btn.active { color: var(--gold); }
+    .nav-btn.active::after {
+      content: ""; position: absolute; top: 0; width: 28px; height: 3px;
+      border-radius: 0 0 4px 4px; background: var(--gold);
+    }
+    @media (min-width: 860px) {
+      .bottom-nav {
+        top: var(--header-height); bottom: 0; right: auto; width: 220px; height: auto;
+        grid-template-columns: 1fr; grid-auto-rows: 50px;
+        border-top: none; border-right: 1px solid var(--border); padding: 14px 10px; gap: 6px;
+      }
+      .nav-btn { flex-direction: row; justify-content: flex-start; padding: 0 14px; gap: 12px; font-size: 13px; border-radius: var(--radius-sm); }
+      .nav-btn.active { background: var(--gold-soft); }
+      .nav-btn.active::after { display: none; }
+      .app-container { margin-left: 220px; padding: 24px 28px 40px; }
+    }
+
+    .section-view { display: none; animation: fadeIn 0.18s ease; }
+    .section-view.active { display: block; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
+
+    .page-header { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 18px; }
+    .page-title { font-size: 21px; font-weight: 700; letter-spacing: -0.02em; }
+    .page-subtitle { font-size: 13px; color: var(--text-muted); }
+
     .card {
-      background: var(--surface); border: 1px solid var(--border);
-      border-radius: var(--radius); padding: 14px; margin-bottom: 12px;
+      background: var(--bg-surface); border: 1px solid var(--border);
+      border-radius: var(--radius-md); padding: 16px; margin-bottom: 16px; box-shadow: var(--shadow);
     }
-    .kpi-label { font-size: 0.74rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.4px; }
-    .kpi-val { font-size: 1.32rem; font-weight: 700; margin-top: 4px; }
-    .kpi-sub { font-size: 0.74rem; color: var(--muted); margin-top: 2px; }
-    .text-accent { color: var(--accent); }
-    .text-warn { color: var(--warn); }
+    .card-header { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 12px; }
+    .card-title { font-size: 15px; font-weight: 700; display: flex; align-items: center; gap: 8px; }
+
+    .kpi-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; margin-bottom: 18px; }
+    @media (min-width: 720px) { .kpi-grid { grid-template-columns: repeat(4, 1fr); } }
+    .kpi-card {
+      background: var(--bg-surface); border: 1px solid var(--border);
+      border-radius: var(--radius-md); padding: 14px; display: flex; flex-direction: column; gap: 4px;
+    }
+    .kpi-label { font-size: 12px; color: var(--text-muted); font-weight: 500; }
+    .kpi-value { font-size: 20px; font-weight: 800; letter-spacing: -0.02em; }
+    .kpi-foot { font-size: 11px; color: var(--text-dim); }
+
+    .text-gold { color: var(--gold); }
+    .text-emerald { color: var(--emerald); }
     .text-danger { color: var(--danger); }
-    .text-info { color: var(--info); }
+    .text-warning { color: var(--warning); }
     .text-purple { color: #d8b4fe; }
-    h2 { font-size: 1.04rem; margin-bottom: 10px; display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+    .text-muted { color: var(--text-muted); }
+
     .btn {
-      background: var(--accent); color: #052e16; border: none; border-radius: 8px;
-      padding: 9px 13px; font-weight: 600; font-size: 0.84rem; cursor: pointer; display: inline-flex; align-items: center; gap: 5px;
+      display: inline-flex; align-items: center; justify-content: center; gap: 7px;
+      padding: 10px 15px; border-radius: var(--radius-sm); font-size: 13px; font-weight: 600;
+      border: 1px solid transparent; cursor: pointer; transition: all 0.15s ease; white-space: nowrap;
     }
     .btn:active { transform: scale(0.98); }
-    .btn-secondary { background: var(--surface-2); color: var(--text); border: 1px solid var(--border); }
-    .btn-danger { background: rgba(239, 68, 68, 0.15); color: #fca5a5; border: 1px solid rgba(239, 68, 68, 0.4); }
-    .btn-sm { padding: 6px 10px; font-size: 0.78rem; }
-    .form-grid { display: grid; grid-template-columns: 1fr; gap: 10px; }
-    @media (min-width: 640px) { .form-grid { grid-template-columns: repeat(2, 1fr); } }
-    label { display: block; font-size: 0.77rem; color: var(--muted); margin-bottom: 4px; }
-    input, select, textarea {
-      width: 100%; background: var(--surface-2); border: 1px solid var(--border);
-      color: var(--text); border-radius: 8px; padding: 9px 10px; font-size: 0.9rem;
-    }
-    input:focus, select:focus, textarea:focus { outline: none; border-color: var(--accent); }
-    .list-item {
-      background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
-      padding: 12px; margin-bottom: 10px; display: flex; flex-direction: column; gap: 8px;
-    }
-    .list-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; }
-    .list-title { font-weight: 600; font-size: 0.95rem; }
-    .list-meta { font-size: 0.8rem; color: var(--muted); }
+    .btn-primary { background: var(--gold); color: #0b0d12; }
+    .btn-primary:hover { background: var(--gold-hover); }
+    .btn-emerald { background: var(--emerald); color: #062118; }
+    .btn-secondary { background: var(--bg-elevated); color: var(--text-main); border-color: var(--border-light); }
+    .btn-danger { background: var(--danger-soft); color: var(--danger); border-color: rgba(239, 68, 68, 0.3); }
+    .btn-sm { padding: 6px 10px; font-size: 12px; }
+
+    .filter-bar { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; align-items: center; }
+    .pill-group { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 2px; }
     .pill {
-      font-size: 0.71rem; padding: 2px 8px; border-radius: 999px; font-weight: 600; white-space: nowrap;
+      padding: 6px 12px; border-radius: 99px; font-size: 12px; font-weight: 600;
+      background: var(--bg-surface); color: var(--text-muted); border: 1px solid var(--border);
+      cursor: pointer; white-space: nowrap;
     }
-    .pill-ok { background: rgba(16, 185, 129, 0.16); color: var(--accent); }
-    .pill-warn { background: rgba(245, 158, 11, 0.16); color: var(--warn); }
-    .pill-danger { background: rgba(239, 68, 68, 0.16); color: #fca5a5; }
-    .pill-info { background: rgba(59, 130, 246, 0.16); color: #93c5fd; }
-    .pill-purple { background: rgba(168, 85, 247, 0.18); color: #e9d5ff; }
-    .actions-row { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 4px; }
-    .tabs-bar {
-      position: fixed; bottom: 0; left: 0; right: 0; z-index: 30;
-      background: rgba(15, 23, 42, 0.98); border-top: 1px solid var(--border);
-      display: grid; grid-template-columns: repeat(6, 1fr); padding: 5px 2px;
+    .pill.active { background: var(--gold-soft); color: var(--gold); border-color: var(--gold); }
+
+    .input, .select, .textarea {
+      width: 100%; background: var(--bg-input); border: 1px solid var(--border);
+      color: var(--text-main); border-radius: var(--radius-sm); padding: 10px 12px;
+      font-size: 14px; font-family: inherit; outline: none;
     }
-    .tab-btn {
-      background: none; border: none; color: var(--muted); font-size: 0.66rem;
-      display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 5px 1px; cursor: pointer;
+    .input:focus, .select:focus, .textarea:focus { border-color: var(--gold); }
+    .form-grid { display: grid; grid-template-columns: 1fr; gap: 12px; }
+    @media (min-width: 600px) {
+      .form-grid-2 { grid-template-columns: repeat(2, 1fr); }
+      .form-grid-3 { grid-template-columns: repeat(3, 1fr); }
     }
-    .tab-btn.active { color: var(--accent); font-weight: 700; }
-    .tab-icon { font-size: 1.08rem; }
-    .modal-backdrop {
-      position: fixed; inset: 0; background: rgba(0, 0, 0, 0.78); z-index: 50;
-      display: none; align-items: flex-end; justify-content: center;
+    .form-group { display: flex; flex-direction: column; gap: 5px; }
+    .form-label { font-size: 12px; font-weight: 600; color: var(--text-muted); }
+
+    .badge {
+      display: inline-flex; align-items: center; gap: 4px; padding: 3px 8px;
+      border-radius: 6px; font-size: 11px; font-weight: 700; text-transform: uppercase;
     }
-    @media (min-width: 640px) { .modal-backdrop { align-items: center; padding: 16px; } }
-    .modal-backdrop.open { display: flex; }
-    .modal {
-      background: var(--surface); border: 1px solid var(--border);
-      width: 100%; max-width: 620px; max-height: 92vh; overflow-y: auto;
-      border-radius: 16px 16px 0 0; padding: 16px;
+    .badge-scheduled { background: var(--info-soft); color: var(--info); }
+    .badge-confirmed { background: var(--gold-soft); color: var(--gold); }
+    .badge-completed { background: var(--emerald-soft); color: var(--emerald); }
+    .badge-cancelled { background: var(--danger-soft); color: var(--danger); }
+    .badge-warning { background: var(--warning-soft); color: var(--warning); }
+    .badge-purple { background: var(--purple-soft); color: #e9d5ff; }
+
+    .item-list { display: flex; flex-direction: column; gap: 10px; }
+    .item-card {
+      background: var(--bg-elevated); border: 1px solid var(--border);
+      border-radius: var(--radius-md); padding: 14px; display: flex; flex-direction: column; gap: 10px;
     }
-    @media (min-width: 640px) { .modal { border-radius: 16px; } }
-    .modal-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
-    .filter-bar { display: flex; gap: 8px; margin-bottom: 12px; flex-wrap: wrap; }
-    .filter-bar input, .filter-bar select { flex: 1; min-width: 130px; }
-    .divider { height: 1px; background: var(--border); margin: 12px 0; }
-    .summary-row { display: flex; justify-content: space-between; font-size: 0.88rem; padding: 4px 0; }
-    .summary-row.total { font-weight: 700; font-size: 1rem; border-top: 1px solid var(--border); padding-top: 8px; margin-top: 4px; }
-    .line-item-box {
-      background: var(--surface-2); border: 1px solid var(--border); border-radius: 10px;
-      padding: 10px; margin-bottom: 8px;
+    .item-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; }
+    .item-title { font-weight: 700; font-size: 15px; color: var(--text-main); }
+    .item-meta { font-size: 12px; color: var(--text-muted); display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+    .item-actions { display: flex; flex-wrap: wrap; gap: 8px; justify-content: flex-end; border-top: 1px solid var(--border); padding-top: 10px; }
+
+    .line-box {
+      background: var(--bg-input); border: 1px solid var(--border);
+      border-radius: var(--radius-sm); padding: 12px; margin-bottom: 10px;
     }
+
     .chart-wrap {
-      width: 100%; overflow-x: auto; background: var(--surface-2);
-      border: 1px solid var(--border); border-radius: 10px; padding: 10px;
+      width: 100%; overflow-x: auto; background: var(--bg-input);
+      border: 1px solid var(--border); border-radius: var(--radius-sm); padding: 10px;
     }
     canvas { display: block; width: 100%; height: auto; }
-    .legend-row { display: flex; flex-wrap: wrap; gap: 12px; font-size: 0.78rem; color: var(--muted); margin-bottom: 8px; }
+    .legend-row { display: flex; flex-wrap: wrap; gap: 12px; font-size: 12px; color: var(--text-muted); margin-bottom: 8px; }
     .legend-dot { display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: 5px; }
+
+    .summary-row { display: flex; justify-content: space-between; font-size: 13px; padding: 5px 0; }
+    .summary-row.total { font-weight: 700; font-size: 15px; border-top: 1px solid var(--border); padding-top: 8px; margin-top: 4px; }
+
+    .modal-backdrop {
+      position: fixed; inset: 0; z-index: 60; background: rgba(0, 0, 0, 0.75);
+      backdrop-filter: blur(4px); display: none; align-items: flex-end; justify-content: center;
+    }
+    .modal-backdrop.open { display: flex; }
+    @media (min-width: 640px) { .modal-backdrop { align-items: center; padding: 20px; } }
+    .modal-box {
+      width: 100%; max-width: 640px; max-height: 90vh; overflow-y: auto;
+      background: var(--bg-surface); border: 1px solid var(--border-light);
+      border-radius: 18px 18px 0 0; padding: 18px; box-shadow: 0 20px 50px rgba(0, 0, 0, 0.65);
+    }
+    @media (min-width: 640px) { .modal-box { border-radius: 16px; } }
+    .modal-header {
+      display: flex; justify-content: space-between; align-items: center;
+      padding-bottom: 12px; margin-bottom: 14px; border-bottom: 1px solid var(--border);
+    }
+    .modal-footer {
+      display: flex; justify-content: flex-end; gap: 10px;
+      margin-top: 18px; padding-top: 14px; border-top: 1px solid var(--border);
+    }
+
+    .toast-container {
+      position: fixed; top: 72px; right: 16px; left: 16px; z-index: 80;
+      display: flex; flex-direction: column; align-items: center; pointer-events: none; gap: 8px;
+    }
+    .toast {
+      background: var(--bg-elevated); color: var(--text-main); border: 1px solid var(--gold);
+      padding: 10px 16px; border-radius: 10px; font-size: 13px; font-weight: 600;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.5); max-width: 420px; text-align: center;
+    }
+    .empty-state {
+      text-align: center; padding: 26px 16px; color: var(--text-muted);
+      font-size: 13px; border: 1px dashed var(--border); border-radius: var(--radius-md);
+    }
   </style>
 </head>
 <body>
-
-<header>
-  <div>
-    <h1>Piercings con Identidad</h1>
-    <span class="badge-offline">● Offline v2 · APK Ready</span>
-  </div>
-  <div class="header-actions">
-    <button class="btn btn-secondary btn-sm" onclick="openModal('modalBackup')">💾 Datos</button>
-  </div>
-</header>
-
-<main>
-  <!-- 1. DASHBOARD -->
-  <section id="sec-dashboard" class="section active">
-    <div class="grid-kpi" id="kpiContainer"></div>
-
-    <div class="card">
-      <h2>Acciones rápidas</h2>
-      <div class="actions-row">
-        <button class="btn" onclick="openAppointmentModal()">+ Nueva Cita (Multi-piercing)</button>
-        <button class="btn btn-secondary" style="border-color:rgba(168,85,247,0.5);color:#e9d5ff;" onclick="openPieceSaleModal()">💎 Venta Individual</button>
-        <button class="btn btn-secondary" onclick="openPieceModal()">+ Pieza Stock</button>
-        <button class="btn btn-secondary" onclick="openFinanceModal()">+ Gasto / Compra</button>
+  <header class="app-header">
+    <div class="brand">
+      <div class="brand-icon">PI</div>
+      <div style="min-width:0;">
+        <div class="brand-title">Piercings con Identidad</div>
+        <div class="offline-pill"><span class="offline-dot"></span><span>100% Offline • Local</span></div>
       </div>
     </div>
-
-    <div class="card">
-      <h2>Balance Mensual (Ventas, Compras y Movimientos)</h2>
-      <div class="legend-row">
-        <span><i class="legend-dot" style="background:#10b981;"></i>Ventas (Citas + Piezas)</span>
-        <span><i class="legend-dot" style="background:#ef4444;"></i>Compras y Gastos</span>
-        <span><i class="legend-dot" style="background:#3b82f6;"></i>Balance Neto</span>
-      </div>
-      <div class="chart-wrap">
-        <canvas id="dashBalanceChart" width="760" height="230"></canvas>
-      </div>
+    <div class="header-actions">
+      <button class="btn btn-secondary btn-sm" onclick="openModal('modalBackup')">Datos</button>
     </div>
+  </header>
 
-    <div class="card">
-      <h2>Tendencia Mensual de Piercings Realizados</h2>
-      <div class="chart-wrap">
-        <canvas id="dashTrendChart" width="760" height="190"></canvas>
-      </div>
-    </div>
+  <div id="toastContainer" class="toast-container"></div>
 
-    <div class="card">
-      <h2>Próximas citas pendientes</h2>
-      <div id="dashUpcoming"></div>
-    </div>
-
-    <div class="card">
-      <h2>Alertas de inventario (Stock bajo)</h2>
-      <div id="dashLowStock"></div>
-    </div>
-  </section>
-
-  <!-- 2. CITAS (SOPORTA MÚLTIPLES PIERCINGS POR CITA) -->
-  <section id="sec-appointments" class="section">
-    <h2>
-      <span>Agenda de Citas</span>
-      <button class="btn btn-sm" onclick="openAppointmentModal()">+ Nueva Cita</button>
-    </h2>
-    <div class="filter-bar">
-      <input type="text" id="filterAppSearch" placeholder="Buscar cliente o zona..." oninput="renderAppointments()" />
-      <select id="filterAppStatus" onchange="renderAppointments()">
-        <option value="all">Todos los estados</option>
-        <option value="Programada">Programada</option>
-        <option value="Confirmada">Confirmada</option>
-        <option value="Completada">Completada</option>
-        <option value="Cancelada">Cancelada</option>
-      </select>
-    </div>
-    <div id="appointmentsList"></div>
-  </section>
-
-  <!-- 3. VENTAS INDIVIDUALES DE PIEZAS -->
-  <section id="sec-sales" class="section">
-    <h2>
-      <span>Venta Individual de Piezas</span>
-      <button class="btn btn-sm" onclick="openPieceSaleModal()">+ Nueva Venta</button>
-    </h2>
-    <div class="card">
-      <div class="summary-row">
-        <span>Total ventas individuales (solo pieza):</span>
-        <strong class="text-purple" id="salesTotalAmount">$0.00</strong>
-      </div>
-      <div class="summary-row">
-        <span>Beneficio neto en piezas vendidas:</span>
-        <strong class="text-accent" id="salesTotalProfit">$0.00</strong>
-      </div>
-    </div>
-    <div id="pieceSalesList"></div>
-  </section>
-
-  <!-- 4. INVENTARIO DE PIEZAS -->
-  <section id="sec-inventory" class="section">
-    <h2>
-      <span>Stock de Piezas</span>
-      <button class="btn btn-sm" onclick="openPieceModal()">+ Agregar Pieza</button>
-    </h2>
-    <div class="filter-bar">
-      <input type="text" id="filterPieceSearch" placeholder="Nombre, SKU o material..." oninput="renderInventory()" />
-      <select id="filterPieceStock" onchange="renderInventory()">
-        <option value="all">Todo el stock</option>
-        <option value="low">Stock bajo / Reponer</option>
-        <option value="sterilized">Esterilizadas</option>
-        <option value="unsterilized">Sin esterilizar</option>
-      </select>
-    </div>
-    <div id="inventoryList"></div>
-  </section>
-
-  <!-- 5. PERSONAL -->
-  <section id="sec-staff" class="section">
-    <h2>
-      <span>Personal y Comisiones</span>
-      <button class="btn btn-sm" onclick="openStaffModal()">+ Nuevo Miembro</button>
-    </h2>
-    <div id="staffList"></div>
-  </section>
-
-  <!-- 6. FINANZAS, GRÁFICOS MENSUALES Y GANANCIAS -->
-  <section id="sec-finance" class="section">
-    <h2>
-      <span>Gráficos Mensuales y Ganancias</span>
-      <button class="btn btn-sm" onclick="openFinanceModal()">+ Movimiento</button>
-    </h2>
-
-    <div class="card">
-      <div class="filter-bar" style="margin-bottom:8px;">
+  <main class="app-container">
+    <!-- 1. DASHBOARD -->
+    <section id="view-dashboard" class="section-view active">
+      <div class="page-header">
         <div>
-          <label>Año para gráficos mensuales</label>
-          <select id="chartYearSelect" onchange="renderCharts()"></select>
+          <h1 class="page-title">Panel del Estudio</h1>
+          <p class="page-subtitle">Resumen operativo, citas, ventas de piezas y alertas de stock</p>
         </div>
-        <div>
-          <label>Desde (resumen)</label>
-          <input type="date" id="finDateFrom" onchange="renderFinance()" />
-        </div>
-        <div>
-          <label>Hasta (resumen)</label>
-          <input type="date" id="finDateTo" onchange="renderFinance()" />
+        <div class="pill-group" id="dashPeriodFilter">
+          <button class="pill" data-period="today" onclick="setDashPeriod('today')">Hoy</button>
+          <button class="pill" data-period="week" onclick="setDashPeriod('week')">Semana</button>
+          <button class="pill active" data-period="month" onclick="setDashPeriod('month')">Este mes</button>
+          <button class="pill" data-period="all" onclick="setDashPeriod('all')">Todo</button>
         </div>
       </div>
 
-      <h2 style="margin-top:8px;">Balance Mensual del Estudio</h2>
-      <div class="legend-row">
-        <span><i class="legend-dot" style="background:#10b981;"></i>Ventas totales</span>
-        <span><i class="legend-dot" style="background:#ef4444;"></i>Compras + Gastos + Retiros</span>
-        <span><i class="legend-dot" style="background:#3b82f6;"></i>Ganancia / Balance Neto</span>
+      <div class="kpi-grid" id="dashKpis"></div>
+
+      <div style="display:flex; flex-wrap:wrap; gap:8px; margin-bottom:18px;">
+        <button class="btn btn-primary" onclick="openAppointmentModal()">+ Nueva Cita</button>
+        <button class="btn btn-secondary" onclick="openSaleModal()">💎 Venta Individual</button>
+        <button class="btn btn-secondary" onclick="openInventoryModal()">+ Añadir Pieza</button>
+        <button class="btn btn-secondary" onclick="openFinanceModal()">+ Movimiento</button>
       </div>
-      <div class="chart-wrap" style="margin-bottom:12px;">
-        <canvas id="finBalanceChart" width="760" height="250"></canvas>
-      </div>
 
-      <h2>Tendencia según Piercings Realizados</h2>
-      <div class="legend-row">
-        <span><i class="legend-dot" style="background:#f59e0b;"></i>Cantidad de piercings</span>
-        <span><i class="legend-dot" style="background:#a855f7;"></i>Línea de tendencia</span>
-      </div>
-      <div class="chart-wrap">
-        <canvas id="finTrendChart" width="760" height="210"></canvas>
-      </div>
-    </div>
-
-    <div class="card">
-      <div id="financeSummary"></div>
-    </div>
-
-    <div class="card">
-      <h2>Distribución sugerida de ganancia neta</h2>
-      <div class="form-grid" style="margin-bottom:10px;">
-        <div>
-          <label>% Reinversión en piezas</label>
-          <input type="number" id="pctReinvest" value="30" min="0" max="100" oninput="saveSettingsAndRenderFinance()" />
+      <div class="form-grid form-grid-2">
+        <div class="card">
+          <div class="card-header">
+            <div class="card-title">Citas Pendientes / Próximas</div>
+            <button class="btn btn-secondary btn-sm" onclick="switchTab('appointments')">Ver todas</button>
+          </div>
+          <div id="dashUpcomingList" class="item-list"></div>
         </div>
-        <div>
-          <label>% Fondo bioseguridad / equipo</label>
-          <input type="number" id="pctReserve" value="15" min="0" max="100" oninput="saveSettingsAndRenderFinance()" />
-        </div>
-      </div>
-      <div id="profitSplitBox"></div>
-    </div>
-
-    <div class="card">
-      <h2>Historial de gastos, compras, pagos y retiros</h2>
-      <div id="financeEntriesList"></div>
-    </div>
-  </section>
-</main>
-
-<!-- NAVEGACIÓN INFERIOR -->
-<nav class="tabs-bar">
-  <button class="tab-btn active" data-tab="dashboard" onclick="switchTab('dashboard', this)">
-    <span class="tab-icon">📊</span><span>Inicio</span>
-  </button>
-  <button class="tab-btn" data-tab="appointments" onclick="switchTab('appointments', this)">
-    <span class="tab-icon">📅</span><span>Citas</span>
-  </button>
-  <button class="tab-btn" data-tab="sales" onclick="switchTab('sales', this)">
-    <span class="tab-icon">🛍️</span><span>Ventas</span>
-  </button>
-  <button class="tab-btn" data-tab="inventory" onclick="switchTab('inventory', this)">
-    <span class="tab-icon">💎</span><span>Piezas</span>
-  </button>
-  <button class="tab-btn" data-tab="staff" onclick="switchTab('staff', this)">
-    <span class="tab-icon">👥</span><span>Personal</span>
-  </button>
-  <button class="tab-btn" data-tab="finance" onclick="switchTab('finance', this)">
-    <span class="tab-icon">💰</span><span>Balance</span>
-  </button>
-</nav>
-
-<!-- MODAL: CITA MULTI-PIERCING -->
-<div id="modalAppointment" class="modal-backdrop">
-  <div class="modal">
-    <div class="modal-header">
-      <h2 id="modalAppTitle">Nueva Cita (Multi-piercing)</h2>
-      <button class="btn btn-secondary btn-sm" onclick="closeModal('modalAppointment')">✕</button>
-    </div>
-    <form id="formAppointment" onsubmit="saveAppointment(event)">
-      <input type="hidden" id="appId" />
-      <div class="form-grid">
-        <div>
-          <label>Nombre del cliente *</label>
-          <input type="text" id="appClientName" required placeholder="Ej. Laura Pérez" />
-        </div>
-        <div>
-          <label>Teléfono cliente</label>
-          <input type="tel" id="appClientPhone" placeholder="Ej. +53 5555-0000" />
-        </div>
-        <div>
-          <label>Fecha y hora *</label>
-          <input type="datetime-local" id="appDateTime" required />
-        </div>
-        <div>
-          <label>Anillador / Personal *</label>
-          <select id="appStaffId" required onchange="updateAppPreview()"></select>
-        </div>
-        <div>
-          <label>Tipo de cita</label>
-          <select id="appServiceType">
-            <option value="Perforación">Perforación</option>
-            <option value="Cambio de pieza">Cambio de pieza</option>
-            <option value="Revisión / Curación">Revisión / Curación</option>
-          </select>
-        </div>
-        <div>
-          <label>Estado</label>
-          <select id="appStatus">
-            <option value="Programada">Programada</option>
-            <option value="Confirmada">Confirmada</option>
-            <option value="Completada">Completada</option>
-            <option value="Cancelada">Cancelada</option>
-          </select>
+        <div class="card">
+          <div class="card-header">
+            <div class="card-title">Alertas de Stock Bajo</div>
+            <button class="btn btn-secondary btn-sm" onclick="switchTab('inventory')">Ver stock</button>
+          </div>
+          <div id="dashLowStockList" class="item-list"></div>
         </div>
       </div>
 
-      <div class="divider"></div>
-      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
-        <strong style="font-size:0.9rem;">Piercings incluidos en esta cita</strong>
-        <button type="button" class="btn btn-secondary btn-sm" onclick="addPiercingLine()">+ Agregar otro piercing</button>
+      <div class="card">
+        <div class="card-header">
+          <div class="card-title">Balance Mensual (Ventas vs Salidas)</div>
+        </div>
+        <div class="legend-row">
+          <span><i class="legend-dot" style="background:#10b981;"></i>Ventas</span>
+          <span><i class="legend-dot" style="background:#ef4444;"></i>Compras y Gastos</span>
+          <span><i class="legend-dot" style="background:#d4af37;"></i>Balance Neto</span>
+        </div>
+        <div class="chart-wrap">
+          <canvas id="dashBalanceChart" width="760" height="210"></canvas>
+        </div>
       </div>
-      <div id="appLinesContainer"></div>
+    </section>
 
-      <div class="form-grid" style="margin-top:8px;">
+    <!-- 2. CITAS -->
+    <section id="view-appointments" class="section-view">
+      <div class="page-header">
         <div>
-          <label>Descuento total cita ($)</label>
-          <input type="number" step="0.01" id="appDiscount" value="0" oninput="updateAppPreview()" />
+          <h1 class="page-title">Agenda de Citas</h1>
+          <p class="page-subtitle">Soporta múltiples piercings por cita y descuento automático de stock</p>
         </div>
+        <button class="btn btn-primary" onclick="openAppointmentModal()">+ Nueva Cita</button>
+      </div>
+      <div class="filter-bar">
+        <input class="input" type="text" id="filterAppSearch" placeholder="Buscar cliente o zona..." oninput="renderAppointments()" style="flex:1; min-width:180px;" />
+        <select class="select" id="filterAppStatus" onchange="renderAppointments()" style="width:auto; min-width:150px;">
+          <option value="all">Todos los estados</option>
+          <option value="Programada">Programada</option>
+          <option value="Confirmada">Confirmada</option>
+          <option value="Completada">Completada</option>
+          <option value="Cancelada">Cancelada</option>
+        </select>
+      </div>
+      <div id="appointmentsList" class="item-list"></div>
+    </section>
+
+    <!-- 3. VENTAS INDIVIDUALES -->
+    <section id="view-sales" class="section-view">
+      <div class="page-header">
         <div>
-          <label>Costo extra insumos/bioseguridad ($)</label>
-          <input type="number" step="0.01" id="appExtraSupplies" value="0" oninput="updateAppPreview()" />
+          <h1 class="page-title">Venta Individual de Piezas</h1>
+          <p class="page-subtitle">Ventas de joyería sin perforación</p>
         </div>
+        <button class="btn btn-primary" onclick="openSaleModal()">+ Nueva Venta</button>
+      </div>
+      <div class="card" id="salesSummaryCard"></div>
+      <div id="salesList" class="item-list"></div>
+    </section>
+
+    <!-- 4. INVENTARIO -->
+    <section id="view-inventory" class="section-view">
+      <div class="page-header">
+        <div>
+          <h1 class="page-title">Inventario de Piezas</h1>
+          <p class="page-subtitle">Control de stock, materiales, esterilización y márgenes</p>
+        </div>
+        <button class="btn btn-primary" onclick="openInventoryModal()">+ Añadir Pieza</button>
+      </div>
+      <div class="filter-bar">
+        <input class="input" type="text" id="filterPieceSearch" placeholder="Nombre, SKU o material..." oninput="renderInventory()" style="flex:1; min-width:180px;" />
+        <select class="select" id="filterPieceStock" onchange="renderInventory()" style="width:auto; min-width:150px;">
+          <option value="all">Todo el stock</option>
+          <option value="low">Stock bajo</option>
+          <option value="sterile">Esterilizadas</option>
+          <option value="unsterile">Sin esterilizar</option>
+        </select>
+      </div>
+      <div id="inventoryList" class="item-list"></div>
+    </section>
+
+    <!-- 5. PERSONAL -->
+    <section id="view-staff" class="section-view">
+      <div class="page-header">
+        <div>
+          <h1 class="page-title">Personal y Comisiones</h1>
+          <p class="page-subtitle">Anilladores, comisiones por servicio y por joyería</p>
+        </div>
+        <button class="btn btn-primary" onclick="openStaffModal()">+ Nuevo Miembro</button>
+      </div>
+      <div id="staffList" class="item-list"></div>
+    </section>
+
+    <!-- 6. FINANZAS -->
+    <section id="view-finance" class="section-view">
+      <div class="page-header">
+        <div>
+          <h1 class="page-title">Finanzas y Ganancias</h1>
+          <p class="page-subtitle">Compras de stock, gastos operativos, comisiones y retiros</p>
+        </div>
+        <button class="btn btn-primary" onclick="openFinanceModal()">+ Movimiento</button>
       </div>
 
-      <div style="margin-top:10px;">
-        <label>Alergias / Notas médicas / Observaciones</label>
-        <textarea id="appNotes" rows="2" placeholder="Alergia al níquel, consentimiento firmado, etc."></textarea>
-      </div>
-
-      <div class="card" style="margin-top:10px; background:var(--surface-2);">
-        <div class="summary-row"><span>Cantidad de piercings:</span><strong id="prevAppCount">0</strong></div>
-        <div class="summary-row"><span>Total a cobrar al cliente:</span><strong id="prevAppTotal">$0.00</strong></div>
-        <div class="summary-row"><span>Comisión personal estimada:</span><span id="prevAppComm">$0.00</span></div>
-        <div class="summary-row"><span>Beneficio neto estudio:</span><strong class="text-accent" id="prevAppProfit">$0.00</strong></div>
-      </div>
-      <div class="actions-row" style="justify-content:flex-end; margin-top:12px;">
-        <button type="button" class="btn btn-secondary" onclick="closeModal('modalAppointment')">Cancelar</button>
-        <button type="submit" class="btn">Guardar Cita</button>
-      </div>
-    </form>
-  </div>
-</div>
-
-<!-- MODAL: VENTA INDIVIDUAL DE PIEZA -->
-<div id="modalPieceSale" class="modal-backdrop">
-  <div class="modal">
-    <div class="modal-header">
-      <h2>Venta Individual de Pieza</h2>
-      <button class="btn btn-secondary btn-sm" onclick="closeModal('modalPieceSale')">✕</button>
-    </div>
-    <form id="formPieceSale" onsubmit="savePieceSale(event)">
-      <div class="form-grid">
-        <div>
-          <label>Fecha *</label>
-          <input type="date" id="saleDate" required />
-        </div>
-        <div>
-          <label>Vendedor / Personal</label>
-          <select id="saleStaffId"></select>
-        </div>
-        <div style="grid-column: 1 / -1;">
-          <label>Pieza del inventario *</label>
-          <select id="salePieceId" required onchange="onSelectSalePiece()"></select>
-        </div>
-        <div>
-          <label>Cantidad *</label>
-          <input type="number" id="saleQty" min="1" value="1" required oninput="updateSalePreview()" />
-        </div>
-        <div>
-          <label>Precio de venta por pieza ($) *</label>
-   
+      <div class="card">
+        <div class="form-grid form-grid-3" style="margin-bottom:12px;">
+          <div class="form-group">
+            <label class="form-label">Año gráfico</label>
+            <select class="select" id="chartYearSelect" onchange="renderCharts()"></select>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Desde</label>
+            <input class="input" type="date" id="finFrom" onchange="renderFinance()" />
+          </div>
+          <div class="form-group">
+            <label class="form-label">Hasta</label>
+            <input class="input" typ
