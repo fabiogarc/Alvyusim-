@@ -1,6 +1,6 @@
 {
   "appId": "com.piercings.identidad",
   "appName": "Piercings con Identidad",
-  "webDir": ".",
+  "webDir": "www",
   "bundledWebRuntime": false
 }
