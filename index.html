@@ -3,10 +3,10 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <meta name="theme-color" content="#0d0f14" />
+  <meta name="theme-color" content="#0b0d12" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-  <title>Piercings con Identidad • Gestión Offline</title>
+  <title>Piercings con Identidad</title>
   <style>
     :root {
       --bg-base: #0b0d12;
@@ -48,13 +48,9 @@
       line-height: 1.45;
       overflow-x: hidden;
     }
-    ::-webkit-scrollbar { width: 6px; height: 6px; }
-    ::-webkit-scrollbar-track { background: var(--bg-base); }
-    ::-webkit-scrollbar-thumb { background: var(--border-light); border-radius: 99px; }
-
     .app-header {
       position: sticky; top: 0; z-index: 40; height: var(--header-height);
-      background: rgba(11, 13, 18, 0.94); backdrop-filter: blur(10px);
+      background: rgba(11, 13, 18, 0.96); backdrop-filter: blur(10px);
       border-bottom: 1px solid var(--border);
       display: flex; align-items: center; justify-content: space-between;
       padding: 0 16px; gap: 10px;
@@ -78,7 +74,7 @@
     .app-container { max-width: 1140px; margin: 0 auto; padding: 16px 16px calc(var(--nav-height) + 28px); }
     .bottom-nav {
       position: fixed; bottom: 0; left: 0; right: 0; z-index: 45; height: var(--nav-height);
-      background: rgba(19, 23, 32, 0.97); backdrop-filter: blur(12px);
+      background: rgba(19, 23, 32, 0.98); backdrop-filter: blur(12px);
       border-top: 1px solid var(--border);
       display: grid; grid-template-columns: repeat(6, 1fr);
       padding-bottom: env(safe-area-inset-bottom, 0px);
@@ -106,10 +102,8 @@
       .app-container { margin-left: 220px; padding: 24px 28px 40px; }
     }
 
-    .section-view { display: none; animation: fadeIn 0.18s ease; }
+    .section-view { display: none; }
     .section-view.active { display: block; }
-    @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
-
     .page-header { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 18px; }
     .page-title { font-size: 21px; font-weight: 700; letter-spacing: -0.02em; }
     .page-subtitle { font-size: 13px; color: var(--text-muted); }
@@ -141,11 +135,10 @@
     .btn {
       display: inline-flex; align-items: center; justify-content: center; gap: 7px;
       padding: 10px 15px; border-radius: var(--radius-sm); font-size: 13px; font-weight: 600;
-      border: 1px solid transparent; cursor: pointer; transition: all 0.15s ease; white-space: nowrap;
+      border: 1px solid transparent; cursor: pointer; white-space: nowrap;
     }
     .btn:active { transform: scale(0.98); }
     .btn-primary { background: var(--gold); color: #0b0d12; }
-    .btn-primary:hover { background: var(--gold-hover); }
     .btn-emerald { background: var(--emerald); color: #062118; }
     .btn-secondary { background: var(--bg-elevated); color: var(--text-main); border-color: var(--border-light); }
     .btn-danger { background: var(--danger-soft); color: var(--danger); border-color: rgba(239, 68, 68, 0.3); }
@@ -253,11 +246,11 @@
       <div class="brand-icon">PI</div>
       <div style="min-width:0;">
         <div class="brand-title">Piercings con Identidad</div>
-        <div class="offline-pill"><span class="offline-dot"></span><span>100% Offline • Local</span></div>
+        <div class="offline-pill"><span class="offline-dot"></span><span>v4.0 Nueva • 100% Offline</span></div>
       </div>
     </div>
     <div class="header-actions">
-      <button class="btn btn-secondary btn-sm" onclick="openModal('modalBackup')">Datos</button>
+      <button class="btn btn-secondary btn-sm" id="btnOpenBackup">Datos</button>
     </div>
   </header>
 
@@ -272,34 +265,34 @@
           <p class="page-subtitle">Resumen operativo, citas, ventas de piezas y alertas de stock</p>
         </div>
         <div class="pill-group" id="dashPeriodFilter">
-          <button class="pill" data-period="today" onclick="setDashPeriod('today')">Hoy</button>
-          <button class="pill" data-period="week" onclick="setDashPeriod('week')">Semana</button>
-          <button class="pill active" data-period="month" onclick="setDashPeriod('month')">Este mes</button>
-          <button class="pill" data-period="all" onclick="setDashPeriod('all')">Todo</button>
+          <button class="pill" data-period="today">Hoy</button>
+          <button class="pill" data-period="week">Semana</button>
+          <button class="pill active" data-period="month">Este mes</button>
+          <button class="pill" data-period="all">Todo</button>
         </div>
       </div>
 
       <div class="kpi-grid" id="dashKpis"></div>
 
       <div style="display:flex; flex-wrap:wrap; gap:8px; margin-bottom:18px;">
-        <button class="btn btn-primary" onclick="openAppointmentModal()">+ Nueva Cita</button>
-        <button class="btn btn-secondary" onclick="openSaleModal()">💎 Venta Individual</button>
-        <button class="btn btn-secondary" onclick="openInventoryModal()">+ Añadir Pieza</button>
-        <button class="btn btn-secondary" onclick="openFinanceModal()">+ Movimiento</button>
+        <button class="btn btn-primary" id="btnDashNewApp">+ Nueva Cita</button>
+        <button class="btn btn-secondary" id="btnDashNewSale">Venta Individual</button>
+        <button class="btn btn-secondary" id="btnDashNewPiece">+ Añadir Pieza</button>
+        <button class="btn btn-secondary" id="btnDashNewFin">+ Movimiento</button>
       </div>
 
       <div class="form-grid form-grid-2">
         <div class="card">
           <div class="card-header">
             <div class="card-title">Citas Pendientes / Próximas</div>
-            <button class="btn btn-secondary btn-sm" onclick="switchTab('appointments')">Ver todas</button>
+            <button class="btn btn-secondary btn-sm" id="btnGoApps">Ver todas</button>
           </div>
           <div id="dashUpcomingList" class="item-list"></div>
         </div>
         <div class="card">
           <div class="card-header">
             <div class="card-title">Alertas de Stock Bajo</div>
-            <button class="btn btn-secondary btn-sm" onclick="switchTab('inventory')">Ver stock</button>
+            <button class="btn btn-secondary btn-sm" id="btnGoInv">Ver stock</button>
           </div>
           <div id="dashLowStockList" class="item-list"></div>
         </div>
@@ -312,7 +305,6 @@
         <div class="legend-row">
           <span><i class="legend-dot" style="background:#10b981;"></i>Ventas</span>
           <span><i class="legend-dot" style="background:#ef4444;"></i>Compras y Gastos</span>
-          <span><i class="legend-dot" style="background:#d4af37;"></i>Balance Neto</span>
         </div>
         <div class="chart-wrap">
           <canvas id="dashBalanceChart" width="760" height="210"></canvas>
@@ -327,11 +319,11 @@
           <h1 class="page-title">Agenda de Citas</h1>
           <p class="page-subtitle">Soporta múltiples piercings por cita y descuento automático de stock</p>
         </div>
-        <button class="btn btn-primary" onclick="openAppointmentModal()">+ Nueva Cita</button>
+        <button class="btn btn-primary" id="btnNewApp">+ Nueva Cita</button>
       </div>
       <div class="filter-bar">
-        <input class="input" type="text" id="filterAppSearch" placeholder="Buscar cliente o zona..." oninput="renderAppointments()" style="flex:1; min-width:180px;" />
-        <select class="select" id="filterAppStatus" onchange="renderAppointments()" style="width:auto; min-width:150px;">
+        <input class="input" type="text" id="filterAppSearch" placeholder="Buscar cliente o zona..." style="flex:1; min-width:180px;" />
+        <select class="select" id="filterAppStatus" style="width:auto; min-width:150px;">
           <option value="all">Todos los estados</option>
           <option value="Programada">Programada</option>
           <option value="Confirmada">Confirmada</option>
@@ -349,7 +341,7 @@
           <h1 class="page-title">Venta Individual de Piezas</h1>
           <p class="page-subtitle">Ventas de joyería sin perforación</p>
         </div>
-        <button class="btn btn-primary" onclick="openSaleModal()">+ Nueva Venta</button>
+        <button class="btn btn-primary" id="btnNewSale">+ Nueva Venta</button>
       </div>
       <div class="card" id="salesSummaryCard"></div>
       <div id="salesList" class="item-list"></div>
@@ -362,11 +354,11 @@
           <h1 class="page-title">Inventario de Piezas</h1>
           <p class="page-subtitle">Control de stock, materiales, esterilización y márgenes</p>
         </div>
-        <button class="btn btn-primary" onclick="openInventoryModal()">+ Añadir Pieza</button>
+        <button class="btn btn-primary" id="btnNewPiece">+ Añadir Pieza</button>
       </div>
       <div class="filter-bar">
-        <input class="input" type="text" id="filterPieceSearch" placeholder="Nombre, SKU o material..." oninput="renderInventory()" style="flex:1; min-width:180px;" />
-        <select class="select" id="filterPieceStock" onchange="renderInventory()" style="width:auto; min-width:150px;">
+        <input class="input" type="text" id="filterPieceSearch" placeholder="Nombre, SKU o material..." style="flex:1; min-width:180px;" />
+        <select class="select" id="filterPieceStock" style="width:auto; min-width:150px;">
           <option value="all">Todo el stock</option>
           <option value="low">Stock bajo</option>
           <option value="sterile">Esterilizadas</option>
@@ -383,7 +375,7 @@
           <h1 class="page-title">Personal y Comisiones</h1>
           <p class="page-subtitle">Anilladores, comisiones por servicio y por joyería</p>
         </div>
-        <button class="btn btn-primary" onclick="openStaffModal()">+ Nuevo Miembro</button>
+        <button class="btn btn-primary" id="btnNewStaff">+ Nuevo Miembro</button>
       </div>
       <div id="staffList" class="item-list"></div>
     </section>
@@ -395,19 +387,982 @@
           <h1 class="page-title">Finanzas y Ganancias</h1>
           <p class="page-subtitle">Compras de stock, gastos operativos, comisiones y retiros</p>
         </div>
-        <button class="btn btn-primary" onclick="openFinanceModal()">+ Movimiento</button>
+        <button class="btn btn-primary" id="btnNewFin">+ Movimiento</button>
       </div>
 
       <div class="card">
         <div class="form-grid form-grid-3" style="margin-bottom:12px;">
           <div class="form-group">
             <label class="form-label">Año gráfico</label>
-            <select class="select" id="chartYearSelect" onchange="renderCharts()"></select>
+            <select class="select" id="chartYearSelect"></select>
           </div>
           <div class="form-group">
             <label class="form-label">Desde</label>
-            <input class="input" type="date" id="finFrom" onchange="renderFinance()" />
+            <input class="input" type="date" id="finFrom" />
           </div>
           <div class="form-group">
             <label class="form-label">Hasta</label>
-            <input class="input" typ
+            <input class="input" type="date" id="finTo" />
+          </div>
+        </div>
+        <div class="chart-wrap">
+          <canvas id="finBalanceChart" width="760" height="220"></canvas>
+        </div>
+      </div>
+
+      <div class="card" id="financeSummaryCard"></div>
+
+      <div class="card">
+        <div class="card-header"><div class="card-title">Historial de Movimientos</div></div>
+        <div id="financeList" class="item-list"></div>
+      </div>
+    </section>
+  </main>
+
+  <nav class="bottom-nav" id="bottomNav">
+    <button class="nav-btn active" data-tab="dashboard">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><rect x="3" y="3" width="7" height="9" rx="1"/><rect x="14" y="3" width="7" height="5" rx="1"/><rect x="14" y="12" width="7" height="9" rx="1"/><rect x="3" y="16" width="7" height="5" rx="1"/></svg>
+      <span>Inicio</span>
+    </button>
+    <button class="nav-btn" data-tab="appointments">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+      <span>Citas</span>
+    </button>
+    <button class="nav-btn" data-tab="sales">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/></svg>
+      <span>Ventas</span>
+    </button>
+    <button class="nav-btn" data-tab="inventory">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg>
+      <span>Piezas</span>
+    </button>
+    <button class="nav-btn" data-tab="staff">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/></svg>
+      <span>Personal</span>
+    </button>
+    <button class="nav-btn" data-tab="finance">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+      <span>Balance</span>
+    </button>
+  </nav>
+
+  <!-- MODAL CITA -->
+  <div id="modalAppointment" class="modal-backdrop">
+    <div class="modal-box">
+      <div class="modal-header">
+        <h2 id="modalAppTitle" style="font-size:17px;">Nueva Cita</h2>
+        <button type="button" class="btn btn-secondary btn-sm" data-close="modalAppointment">✕</button>
+      </div>
+      <form id="formAppointment">
+        <input type="hidden" id="appId" />
+        <div class="form-grid form-grid-2">
+          <div class="form-group">
+            <label class="form-label">Cliente *</label>
+            <input class="input" type="text" id="appClientName" required placeholder="Nombre del cliente" />
+          </div>
+          <div class="form-group">
+            <label class="form-label">Teléfono</label>
+            <input class="input" type="tel" id="appClientPhone" placeholder="+53 5555-0000" />
+          </div>
+          <div class="form-group">
+            <label class="form-label">Fecha y hora *</label>
+            <input class="input" type="datetime-local" id="appDateTime" required />
+          </div>
+          <div class="form-group">
+            <label class="form-label">Anillador / Personal *</label>
+            <select class="select" id="appStaffId" required></select>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Estado</label>
+            <select class="select" id="appStatus">
+              <option value="Programada">Programada</option>
+              <option value="Confirmada">Confirmada</option>
+              <option value="Completada">Completada</option>
+              <option value="Cancelada">Cancelada</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Descuento ($)</label>
+            <input class="input" type="number" step="0.01" id="appDiscount" value="0" />
+          </div>
+        </div>
+
+        <div style="display:flex; justify-content:space-between; align-items:center; margin:14px 0 8px;">
+          <strong style="font-size:13px;">Piercings de la cita</strong>
+          <button type="button" class="btn btn-secondary btn-sm" id="btnAddAppLine">+ Agregar piercing</button>
+        </div>
+        <div id="appLinesContainer"></div>
+
+        <div class="form-group" style="margin-top:8px;">
+          <label class="form-label">Notas / Alergias</label>
+          <textarea class="textarea" id="appNotes" rows="2"></textarea>
+        </div>
+
+        <div class="line-box" style="margin-top:12px;">
+          <div class="summary-row"><span>Total cobrar:</span><strong id="prevAppTotal">$0.00</strong></div>
+          <div class="summary-row"><span>Comisión estimada:</span><span id="prevAppComm">$0.00</span></div>
+          <div class="summary-row total"><span>Beneficio neto:</span><span class="text-emerald" id="prevAppProfit">$0.00</span></div>
+        </div>
+
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" data-close="modalAppointment">Cancelar</button>
+          <button type="submit" class="btn btn-primary">Guardar Cita</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL VENTA INDIVIDUAL -->
+  <div id="modalSale" class="modal-backdrop">
+    <div class="modal-box">
+      <div class="modal-header">
+        <h2 style="font-size:17px;">Venta Individual de Pieza</h2>
+        <button type="button" class="btn btn-secondary btn-sm" data-close="modalSale">✕</button>
+      </div>
+      <form id="formSale">
+        <div class="form-grid form-grid-2">
+          <div class="form-group">
+            <label class="form-label">Fecha *</label>
+            <input class="input" type="date" id="saleDate" required />
+          </div>
+          <div class="form-group">
+            <label class="form-label">Vendedor</label>
+            <select class="select" id="saleStaffId"></select>
+          </div>
+          <div class="form-group" style="grid-column:1/-1;">
+            <label class="form-label">Pieza *</label>
+            <select class="select" id="salePieceId" required></select>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Cantidad *</label>
+            <input class="input" type="number" min="1" id="saleQty" value="1" required />
+          </div>
+          <div class="form-group">
+            <label class="form-label">Precio unitario ($) *</label>
+            <input class="input" type="number" step="0.01" min="0" id="salePrice" required />
+          </div>
+          <div class="form-group" style="grid-column:1/-1;">
+            <label class="form-label">Cliente / Nota</label>
+            <input class="input" type="text" id="saleClient" placeholder="Mostrador" />
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" data-close="modalSale">Cancelar</button>
+          <button type="submit" class="btn btn-emerald">Registrar Venta</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL INVENTARIO -->
+  <div id="modalInventory" class="modal-backdrop">
+    <div class="modal-box">
+      <div class="modal-header">
+        <h2 id="modalPieceTitle" style="font-size:17px;">Pieza de Inventario</h2>
+        <button type="button" class="btn btn-secondary btn-sm" data-close="modalInventory">✕</button>
+      </div>
+      <form id="formInventory">
+        <input type="hidden" id="pieceId" />
+        <div class="form-grid form-grid-2">
+          <div class="form-group">
+            <label class="form-label">Nombre *</label>
+            <input class="input" type="text" id="pieceName" required placeholder="Labret rosca interna" />
+          </div>
+          <div class="form-group">
+            <label class="form-label">SKU *</label>
+            <input class="input" type="text" id="pieceSku" required placeholder="TIT-LAB-16G" />
+          </div>
+          <div class="form-group">
+            <label class="form-label">Material</label>
+            <select class="select" id="pieceMaterial">
+              <option value="Titanio ASTM F136">Titanio ASTM F136</option>
+              <option value="Oro 14k">Oro 14k</option>
+              <option value="Oro 18k">Oro 18k</option>
+              <option value="Acero 316L">Acero 316L</option>
+              <option value="Niobio">Niobio</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Medida</label>
+            <input class="input" type="text" id="pieceSize" placeholder="16G / 8mm" />
+          </div>
+          <div class="form-group">
+            <label class="form-label">Cantidad *</label>
+            <input class="input" type="number" min="0" id="pieceQty" value="10" required />
+          </div>
+          <div class="form-group">
+            <label class="form-label">Mínimo alerta *</label>
+            <input class="input" type="number" min="0" id="pieceMin" value="3" required />
+          </div>
+          <div class="form-group">
+            <label class="form-label">Costo compra ($) *</label>
+            <input class="input" type="number" step="0.01" min="0" id="pieceCost" value="5" required />
+          </div>
+          <div class="form-group">
+            <label class="form-label">Precio venta ($) *</label>
+            <input class="input" type="number" step="0.01" min="0" id="piecePrice" value="20" required />
+          </div>
+          <div class="form-group" style="grid-column:1/-1;">
+            <label class="form-label">Esterilización</label>
+            <select class="select" id="pieceSterile">
+              <option value="Esterilizada">Esterilizada</option>
+              <option value="Sin esterilizar">Sin esterilizar</option>
+            </select>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" data-close="modalInventory">Cancelar</button>
+          <button type="submit" class="btn btn-primary">Guardar Pieza</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL PERSONAL -->
+  <div id="modalStaff" class="modal-backdrop">
+    <div class="modal-box">
+      <div class="modal-header">
+        <h2 style="font-size:17px;">Miembro del Personal</h2>
+        <button type="button" class="btn btn-secondary btn-sm" data-close="modalStaff">✕</button>
+      </div>
+      <form id="formStaff">
+        <input type="hidden" id="staffId" />
+        <div class="form-grid form-grid-2">
+          <div class="form-group">
+            <label class="form-label">Nombre *</label>
+            <input class="input" type="text" id="staffName" required />
+          </div>
+          <div class="form-group">
+            <label class="form-label">Rol</label>
+            <select class="select" id="staffRole">
+              <option value="Anillador/a">Anillador/a</option>
+              <option value="Recepción">Recepción</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label class="form-label">% Comisión servicio</label>
+            <input class="input" type="number" step="0.1" id="staffCommSrv" value="40" />
+          </div>
+          <div class="form-group">
+            <label class="form-label">% Comisión piezas</label>
+            <input class="input" type="number" step="0.1" id="staffCommJwl" value="15" />
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" data-close="modalStaff">Cancelar</button>
+          <button type="submit" class="btn btn-primary">Guardar</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL FINANZAS -->
+  <div id="modalFinance" class="modal-backdrop">
+    <div class="modal-box">
+      <div class="modal-header">
+        <h2 style="font-size:17px;">Movimiento Financiero</h2>
+        <button type="button" class="btn btn-secondary btn-sm" data-close="modalFinance">✕</button>
+      </div>
+      <form id="formFinance">
+        <div class="form-grid form-grid-2">
+          <div class="form-group">
+            <label class="form-label">Fecha *</label>
+            <input class="input" type="date" id="finDate" required />
+          </div>
+          <div class="form-group">
+            <label class="form-label">Tipo *</label>
+            <select class="select" id="finType">
+              <option value="Compra stock">Compra stock</option>
+              <option value="Gasto operativo">Gasto operativo</option>
+              <option value="Pago comisión">Pago comisión</option>
+              <option value="Retiro ganancia">Retiro ganancia</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Categoría</label>
+            <input class="input" type="text" id="finCategory" placeholder="Autoclave, alquiler..." />
+          </div>
+          <div class="form-group">
+            <label class="form-label">Monto ($) *</label>
+            <input class="input" type="number" step="0.01" min="0.01" id="finAmount" required />
+          </div>
+          <div class="form-group" style="grid-column:1/-1;">
+            <label class="form-label">Descripción</label>
+            <input class="input" type="text" id="finDesc" />
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" data-close="modalFinance">Cancelar</button>
+          <button type="submit" class="btn btn-primary">Guardar</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL RESPALDO -->
+  <div id="modalBackup" class="modal-backdrop">
+    <div class="modal-box">
+      <div class="modal-header">
+        <h2 style="font-size:17px;">Respaldo y Exportación</h2>
+        <button type="button" class="btn btn-secondary btn-sm" data-close="modalBackup">✕</button>
+      </div>
+      <div style="display:flex; flex-wrap:wrap; gap:8px; margin-bottom:14px;">
+        <button type="button" class="btn btn-primary" id="btnExportJSON">Exportar JSON</button>
+        <button type="button" class="btn btn-secondary" id="btnExportCSV">Exportar CSV</button>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Restaurar JSON</label>
+        <input class="input" type="file" id="inputImportJSON" accept=".json" />
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Desregistrar cualquier Service Worker viejo para garantizar carga limpia
+    if ('serviceWorker' in navigator) {
+      navigator.serviceWorker.getRegistrations().then(function(regs) {
+        regs.forEach(function(r) { r.unregister(); });
+      }).catch(function() {});
+    }
+
+    const STORAGE_KEY = 'piercings_identidad_nueva_v4';
+    let dashPeriod = 'month';
+
+    const defaultData = {
+      staff: [
+        { id: 'stf-1', name: 'Fabio García', role: 'Anillador/a', commSrv: 40, commJwl: 15 },
+        { id: 'stf-2', name: 'Equipo Estudio', role: 'Anillador/a', commSrv: 35, commJwl: 10 }
+      ],
+      pieces: [
+        { id: 'prc-1', sku: 'TIT-LAB-16G', name: 'Labret rosca interna', material: 'Titanio ASTM F136', size: '16G / 8mm', qty: 12, min: 4, cost: 5.5, price: 20, sterile: 'Esterilizada' },
+        { id: 'prc-2', sku: 'TIT-CLK-16G', name: 'Aro Clicker Septum', material: 'Titanio ASTM F136', size: '16G / 10mm', qty: 3, min: 4, cost: 7, price: 25, sterile: 'Esterilizada' }
+      ],
+      appointments: [
+        {
+          id: 'app-1', clientName: 'Cliente Demo', clientPhone: '',
+          dateTime: new Date().toISOString().slice(0, 16), staffId: 'stf-1',
+          status: 'Completada', discount: 0, stockDeducted: true, notes: '',
+          items: [{ bodyPart: 'Hélix', pieceId: 'prc-1', servicePrice: 25, piecePrice: 20, suppliesCost: 3.5, pieceCostSnapshot: 5.5 }]
+        }
+      ],
+      sales: [],
+      finance: [
+        { id: 'fin-1', date: new Date().toISOString().slice(0, 10), type: 'Gasto operativo', category: 'Bioseguridad', amount: 15, desc: 'Bolsas autoclave' }
+      ]
+    };
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(defaultData));
+          return JSON.parse(JSON.stringify(defaultData));
+        }
+        return Object.assign({}, defaultData, JSON.parse(raw));
+      } catch (e) {
+        return JSON.parse(JSON.stringify(defaultData));
+      }
+    }
+
+    let state = loadState();
+
+    function saveState() {
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
+      renderAll();
+    }
+
+    function toast(msg) {
+      const box = document.getElementById('toastContainer');
+      const el = document.createElement('div');
+      el.className = 'toast';
+      el.textContent = msg;
+      box.appendChild(el);
+      setTimeout(function() { el.remove(); }, 2600);
+    }
+
+    function money(n) { return '$' + (Number(n) || 0).toFixed(2); }
+    function getStaff(id) { return state.staff.find(function(s) { return s.id === id; }); }
+    function getPiece(id) { return state.pieces.find(function(p) { return p.id === id; }); }
+
+    function switchTab(tab) {
+      document.querySelectorAll('.section-view').forEach(function(s) { s.classList.remove('active'); });
+      document.querySelectorAll('.nav-btn').forEach(function(b) { b.classList.toggle('active', b.dataset.tab === tab); });
+      const target = document.getElementById('view-' + tab);
+      if (target) target.classList.add('active');
+      renderAll();
+    }
+
+    function openModal(id) { document.getElementById(id).classList.add('open'); }
+    function closeModal(id) { document.getElementById(id).classList.remove('open'); }
+
+    function setDashPeriod(period) {
+      dashPeriod = period;
+      document.querySelectorAll('#dashPeriodFilter .pill').forEach(function(p) {
+        p.classList.toggle('active', p.dataset.period === period);
+      });
+      renderDashboard();
+    }
+
+    function inPeriod(dateStr) {
+      if (dashPeriod === 'all' || !dateStr) return true;
+      const d = new Date(dateStr.replace(' ', 'T'));
+      if (isNaN(d.getTime())) return true;
+      const now = new Date();
+      if (dashPeriod === 'today') return d.toDateString() === now.toDateString();
+      if (dashPeriod === 'week') return (now - d) <= 7 * 86400000;
+      if (dashPeriod === 'month') return d.getMonth() === now.getMonth() && d.getFullYear() === now.getFullYear();
+      return true;
+    }
+
+    function calcApp(app) {
+      const stf = getStaff(app.staffId);
+      const pSrv = stf ? Number(stf.commSrv) / 100 : 0;
+      const pJwl = stf ? Number(stf.commJwl) / 100 : 0;
+      let srv = 0, pcPrice = 0, pcCost = 0, sup = 0;
+      (app.items || []).forEach(function(it) {
+        srv += Number(it.servicePrice) || 0;
+        pcPrice += Number(it.piecePrice) || 0;
+        pcCost += it.pieceId ? (Number(it.pieceCostSnapshot) || 0) : 0;
+        sup += Number(it.suppliesCost) || 0;
+      });
+      const gross = srv + pcPrice - (Number(app.discount) || 0);
+      const comm = srv * pSrv + pcPrice * pJwl;
+      const net = gross - pcCost - sup - comm;
+      return { count: (app.items || []).length, gross: gross, comm: comm, net: net };
+    }
+
+    function renderDashboard() {
+      const completed = state.appointments.filter(function(a) { return a.status === 'Completada' && inPeriod(a.dateTime); });
+      const pending = state.appointments.filter(function(a) { return a.status === 'Programada' || a.status === 'Confirmada'; });
+      let gross = 0, net = 0, piercings = 0;
+      completed.forEach(function(a) { const m = calcApp(a); gross += m.gross; net += m.net; piercings += m.count; });
+
+      const salesFiltered = state.sales.filter(function(s) { return inPeriod(s.date); });
+      salesFiltered.forEach(function(s) {
+        const g = (Number(s.qty) || 0) * (Number(s.price) || 0);
+        const c = (Number(s.qty) || 0) * (Number(s.costSnapshot) || 0);
+        gross += g;
+        net += (g - c);
+      });
+
+      const finOut = state.finance.filter(function(f) { return inPeriod(f.date); }).reduce(function(acc, f) { return acc + (Number(f.amount) || 0); }, 0);
+      const lowStock = state.pieces.filter(function(p) { return Number(p.qty) <= Number(p.min); });
+
+      document.getElementById('dashKpis').innerHTML =
+        '<div class="kpi-card"><div class="kpi-label">Piercings</div><div class="kpi-value text-gold">' + piercings + '</div><div class="kpi-foot">' + pending.length + ' pendientes</div></div>' +
+        '<div class="kpi-card"><div class="kpi-label">Ventas</div><div class="kpi-value">' + money(gross) + '</div><div class="kpi-foot">' + salesFiltered.length + ' ventas pieza</div></div>' +
+        '<div class="kpi-card"><div class="kpi-label">Balance Neto</div><div class="kpi-value ' + ((net - finOut) >= 0 ? 'text-emerald' : 'text-danger') + '">' + money(net - finOut) + '</div><div class="kpi-foot">Salidas: ' + money(finOut) + '</div></div>' +
+        '<div class="kpi-card"><div class="kpi-label">Alertas Stock</div><div class="kpi-value ' + (lowStock.length ? 'text-warning' : 'text-emerald') + '">' + lowStock.length + '</div><div class="kpi-foot">' + state.pieces.length + ' referencias</div></div>';
+
+      document.getElementById('dashUpcomingList').innerHTML = pending.length ? pending.slice(0, 4).map(function(a) {
+        return '<div class="item-card"><div class="item-top"><div><div class="item-title">' + a.clientName + '</div><div class="item-meta">' + a.dateTime.replace('T', ' ') + ' · ' + (a.items || []).length + ' piercing(s)</div></div><span class="badge badge-scheduled">' + a.status + '</span></div><div class="item-actions"><button class="btn btn-emerald btn-sm" data-complete-app="' + a.id + '">Completar</button></div></div>';
+      }).join('') : '<div class="empty-state">Sin citas pendientes.</div>';
+
+      document.getElementById('dashLowStockList').innerHTML = lowStock.length ? lowStock.map(function(p) {
+        return '<div class="item-card"><div class="item-top"><div><div class="item-title">' + p.name + '</div><div class="item-meta">Stock: ' + p.qty + ' / Mín: ' + p.min + '</div></div><button class="btn btn-secondary btn-sm" data-add-stock="' + p.id + '">+5</button></div></div>';
+      }).join('') : '<div class="empty-state">Stock saludable.</div>';
+    }
+
+    function renderAppointments() {
+      const q = (document.getElementById('filterAppSearch').value || '').toLowerCase();
+      const st = document.getElementById('filterAppStatus').value;
+      const list = state.appointments
+        .filter(function(a) { return st === 'all' || a.status === st; })
+        .filter(function(a) {
+          return a.clientName.toLowerCase().indexOf(q) !== -1 || (a.items || []).some(function(i) { return (i.bodyPart || '').toLowerCase().indexOf(q) !== -1; });
+        });
+
+      document.getElementById('appointmentsList').innerHTML = list.length ? list.map(function(a) {
+        const m = calcApp(a);
+        const stf = getStaff(a.staffId);
+        return '<div class="item-card"><div class="item-top"><div><div class="item-title">' + a.clientName + ' <span class="badge badge-purple">' + m.count + ' p.</span></div><div class="item-meta">' + a.dateTime.replace('T', ' ') + ' · ' + (stf ? stf.name : '') + ' · Total: <strong>' + money(m.gross) + '</strong></div></div><span class="badge badge-completed">' + a.status + '</span></div><div class="item-actions">' +
+          (a.status !== 'Completada' ? '<button class="btn btn-emerald btn-sm" data-complete-app="' + a.id + '">Completar</button>' : '') +
+          '<button class="btn btn-secondary btn-sm" data-edit-app="' + a.id + '">Editar</button>' +
+          '<button class="btn btn-danger btn-sm" data-del-app="' + a.id + '">Eliminar</button></div></div>';
+      }).join('') : '<div class="empty-state">No hay citas.</div>';
+    }
+
+    function addAppLine(item) {
+      const div = document.createElement('div');
+      div.className = 'line-box app-line';
+      const opts = '<option value="">Sin pieza stock</option>' + state.pieces.map(function(p) {
+        return '<option value="' + p.id + '" ' + (item && item.pieceId === p.id ? 'selected' : '') + '>' + p.name + ' (' + money(p.price) + ')</option>';
+      }).join('');
+      div.innerHTML =
+        '<div class="form-grid form-grid-2">' +
+          '<div class="form-group"><label class="form-label">Zona</label><input class="input line-body" value="' + (item ? item.bodyPart : '') + '" placeholder="Hélix, Septum..." /></div>' +
+          '<div class="form-group"><label class="form-label">Pieza</label><select class="select line-piece">' + opts + '</select></div>' +
+          '<div class="form-group"><label class="form-label">Servicio ($)</label><input class="input line-srv" type="number" step="0.01" value="' + (item ? item.servicePrice : 25) + '" /></div>' +
+          '<div class="form-group"><label class="form-label">Pieza ($)</label><input class="input line-pc" type="number" step="0.01" value="' + (item ? item.piecePrice : 0) + '" /></div>' +
+        '</div>';
+      document.getElementById('appLinesContainer').appendChild(div);
+      updateAppPreview();
+    }
+
+    function collectAppLines() {
+      return Array.from(document.querySelectorAll('#appLinesContainer .app-line')).map(function(box) {
+        const pieceId = box.querySelector('.line-piece').value;
+        const pc = getPiece(pieceId);
+        return {
+          bodyPart: box.querySelector('.line-body').value.trim() || 'Zona',
+          pieceId: pieceId,
+          servicePrice: Number(box.querySelector('.line-srv').value) || 0,
+          piecePrice: Number(box.querySelector('.line-pc').value) || 0,
+          suppliesCost: 3.5,
+          pieceCostSnapshot: pc ? Number(pc.cost) : 0
+        };
+      });
+    }
+
+    function openAppointmentModal(id) {
+      document.getElementById('appStaffId').innerHTML = state.staff.map(function(s) { return '<option value="' + s.id + '">' + s.name + '</option>'; }).join('');
+      document.getElementById('appLinesContainer').innerHTML = '';
+      if (id) {
+        const a = state.appointments.find(function(x) { return x.id === id; });
+        document.getElementById('modalAppTitle').textContent = 'Editar Cita';
+        document.getElementById('appId').value = a.id;
+        document.getElementById('appClientName').value = a.clientName;
+        document.getElementById('appClientPhone').value = a.clientPhone || '';
+        document.getElementById('appDateTime').value = a.dateTime;
+        document.getElementById('appStaffId').value = a.staffId;
+        document.getElementById('appStatus').value = a.status;
+        document.getElementById('appDiscount').value = a.discount || 0;
+        document.getElementById('appNotes').value = a.notes || '';
+        (a.items || []).forEach(function(it) { addAppLine(it); });
+      } else {
+        document.getElementById('modalAppTitle').textContent = 'Nueva Cita';
+        document.getElementById('formAppointment').reset();
+        document.getElementById('appId').value = '';
+        document.getElementById('appDateTime').value = new Date().toISOString().slice(0, 16);
+        addAppLine(null);
+      }
+      updateAppPreview();
+      openModal('modalAppointment');
+    }
+
+    function updateAppPreview() {
+      const m = calcApp({
+        staffId: document.getElementById('appStaffId').value,
+        discount: document.getElementById('appDiscount').value,
+        items: collectAppLines()
+      });
+      document.getElementById('prevAppTotal').textContent = money(m.gross);
+      document.getElementById('prevAppComm').textContent = money(m.comm);
+      document.getElementById('prevAppProfit').textContent = money(m.net);
+    }
+
+    function saveAppointment(e) {
+      e.preventDefault();
+      const id = document.getElementById('appId').value;
+      const status = document.getElementById('appStatus').value;
+      const items = collectAppLines();
+      const existing = id ? state.appointments.find(function(a) { return a.id === id; }) : null;
+      let stockDeducted = existing ? existing.stockDeducted : false;
+
+      if (status === 'Completada' && !stockDeducted) {
+        items.forEach(function(it) {
+          const pc = getPiece(it.pieceId);
+          if (pc && pc.qty > 0) pc.qty -= 1;
+        });
+        stockDeducted = true;
+      }
+
+      const payload = {
+        id: id || 'app-' + Date.now(),
+        clientName: document.getElementById('appClientName').value.trim(),
+        clientPhone: document.getElementById('appClientPhone').value.trim(),
+        dateTime: document.getElementById('appDateTime').value,
+        staffId: document.getElementById('appStaffId').value,
+        status: status,
+        discount: Number(document.getElementById('appDiscount').value) || 0,
+        stockDeducted: stockDeducted,
+        notes: document.getElementById('appNotes').value.trim(),
+        items: items
+      };
+      if (existing) Object.assign(existing, payload);
+      else state.appointments.push(payload);
+      closeModal('modalAppointment');
+      saveState();
+      toast('Cita guardada');
+    }
+
+    function completeApp(id) {
+      const a = state.appointments.find(function(x) { return x.id === id; });
+      if (!a) return;
+      a.status = 'Completada';
+      if (!a.stockDeducted) {
+        (a.items || []).forEach(function(it) {
+          const pc = getPiece(it.pieceId);
+          if (pc && pc.qty > 0) pc.qty -= 1;
+        });
+        a.stockDeducted = true;
+      }
+      saveState();
+      toast('Cita completada y stock actualizado');
+    }
+
+    function openSaleModal() {
+      document.getElementById('formSale').reset();
+      document.getElementById('saleDate').value = new Date().toISOString().slice(0, 10);
+      document.getElementById('saleStaffId').innerHTML = state.staff.map(function(s) { return '<option value="' + s.id + '">' + s.name + '</option>'; }).join('');
+      document.getElementById('salePieceId').innerHTML = state.pieces.map(function(p) { return '<option value="' + p.id + '">' + p.name + ' (Stock: ' + p.qty + ')</option>'; }).join('');
+      onSalePieceChange();
+      openModal('modalSale');
+    }
+
+    function onSalePieceChange() {
+      const pc = getPiece(document.getElementById('salePieceId').value);
+      if (pc) document.getElementById('salePrice').value = pc.price;
+    }
+
+    function saveSale(e) {
+      e.preventDefault();
+      const pid = document.getElementById('salePieceId').value;
+      const pc = getPiece(pid);
+      const qty = Number(document.getElementById('saleQty').value) || 1;
+      if (pc) {
+        if (pc.qty < qty) { toast('Stock insuficiente'); return; }
+        pc.qty -= qty;
+      }
+      state.sales.push({
+        id: 'sale-' + Date.now(),
+        date: document.getElementById('saleDate').value,
+        staffId: document.getElementById('saleStaffId').value,
+        pieceId: pid,
+        qty: qty,
+        price: Number(document.getElementById('salePrice').value) || 0,
+        costSnapshot: pc ? Number(pc.cost) : 0,
+        client: document.getElementById('saleClient').value.trim() || 'Mostrador'
+      });
+      closeModal('modalSale');
+      saveState();
+      toast('Venta registrada');
+    }
+
+    function renderSales() {
+      const total = state.sales.reduce(function(s, x) { return s + x.qty * x.price; }, 0);
+      document.getElementById('salesSummaryCard').innerHTML = '<div class="summary-row total"><span>Total ventas individuales:</span><span class="text-purple">' + money(total) + '</span></div>';
+      document.getElementById('salesList').innerHTML = state.sales.length ? state.sales.slice().reverse().map(function(s) {
+        const pc = getPiece(s.pieceId);
+        return '<div class="item-card"><div class="item-top"><div><div class="item-title">' + (pc ? pc.name : 'Pieza') + ' × ' + s.qty + '</div><div class="item-meta">' + s.date + ' · ' + s.client + '</div></div><strong>' + money(s.qty * s.price) + '</strong></div></div>';
+      }).join('') : '<div class="empty-state">Sin ventas individuales aún.</div>';
+    }
+
+    function renderInventory() {
+      const q = (document.getElementById('filterPieceSearch').value || '').toLowerCase();
+      const f = document.getElementById('filterPieceStock').value;
+      const list = state.pieces
+        .filter(function(p) { return p.name.toLowerCase().indexOf(q) !== -1 || p.sku.toLowerCase().indexOf(q) !== -1 || p.material.toLowerCase().indexOf(q) !== -1; })
+        .filter(function(p) { return f === 'low' ? p.qty <= p.min : f === 'sterile' ? p.sterile === 'Esterilizada' : f === 'unsterile' ? p.sterile !== 'Esterilizada' : true; });
+
+      document.getElementById('inventoryList').innerHTML = list.length ? list.map(function(p) {
+        return '<div class="item-card"><div class="item-top"><div><div class="item-title">' + p.name + ' <span class="badge ' + (p.qty <= p.min ? 'badge-cancelled' : 'badge-completed') + '">Stock: ' + p.qty + '</span></div><div class="item-meta">' + p.material + ' · ' + p.size + ' · Venta: ' + money(p.price) + ' · ' + p.sterile + '</div></div><div style="display:flex; gap:4px;"><button class="btn btn-secondary btn-sm" data-dec-stock="' + p.id + '">-</button><button class="btn btn-secondary btn-sm" data-inc-stock="' + p.id + '">+</button></div></div><div class="item-actions"><button class="btn btn-secondary btn-sm" data-edit-piece="' + p.id + '">Editar</button><button class="btn btn-danger btn-sm" data-del-piece="' + p.id + '">Eliminar</button></div></div>';
+      }).join('') : '<div class="empty-state">Sin piezas.</div>';
+    }
+
+    function openInventoryModal(id) {
+      if (id) {
+        const p = getPiece(id);
+        document.getElementById('modalPieceTitle').textContent = 'Editar Pieza';
+        document.getElementById('pieceId').value = p.id;
+        document.getElementById('pieceName').value = p.name;
+        document.getElementById('pieceSku').value = p.sku;
+        document.getElementById('pieceMaterial').value = p.material;
+        document.getElementById('pieceSize').value = p.size;
+        document.getElementById('pieceQty').value = p.qty;
+        document.getElementById('pieceMin').value = p.min;
+        document.getElementById('pieceCost').value = p.cost;
+        document.getElementById('piecePrice').value = p.price;
+        document.getElementById('pieceSterile').value = p.sterile;
+      } else {
+        document.getElementById('modalPieceTitle').textContent = 'Nueva Pieza';
+        document.getElementById('formInventory').reset();
+        document.getElementById('pieceId').value = '';
+      }
+      openModal('modalInventory');
+    }
+
+    function saveInventory(e) {
+      e.preventDefault();
+      const id = document.getElementById('pieceId').value;
+      const payload = {
+        id: id || 'prc-' + Date.now(),
+        name: document.getElementById('pieceName').value.trim(),
+        sku: document.getElementById('pieceSku').value.trim(),
+        material: document.getElementById('pieceMaterial').value,
+        size: document.getElementById('pieceSize').value.trim(),
+        qty: Number(document.getElementById('pieceQty').value) || 0,
+        min: Number(document.getElementById('pieceMin').value) || 0,
+        cost: Number(document.getElementById('pieceCost').value) || 0,
+        price: Number(document.getElementById('piecePrice').value) || 0,
+        sterile: document.getElementById('pieceSterile').value
+      };
+      if (id) Object.assign(getPiece(id), payload);
+      else state.pieces.push(payload);
+      closeModal('modalInventory');
+      saveState();
+      toast('Pieza guardada');
+    }
+
+    function adjustStock(id, d) {
+      const p = getPiece(id);
+      if (p) { p.qty = Math.max(0, Number(p.qty) + d); saveState(); }
+    }
+
+    function renderStaff() {
+      document.getElementById('staffList').innerHTML = state.staff.map(function(s) {
+        return '<div class="item-card"><div class="item-top"><div><div class="item-title">' + s.name + '</div><div class="item-meta">' + s.role + ' · Comisiones: ' + s.commSrv + '% servicio / ' + s.commJwl + '% piezas</div></div><button class="btn btn-secondary btn-sm" data-edit-staff="' + s.id + '">Editar</button></div></div>';
+      }).join('');
+    }
+
+    function openStaffModal(id) {
+      if (id) {
+        const s = getStaff(id);
+        document.getElementById('staffId').value = s.id;
+        document.getElementById('staffName').value = s.name;
+        document.getElementById('staffRole').value = s.role;
+        document.getElementById('staffCommSrv').value = s.commSrv;
+        document.getElementById('staffCommJwl').value = s.commJwl;
+      } else {
+        document.getElementById('formStaff').reset();
+        document.getElementById('staffId').value = '';
+      }
+      openModal('modalStaff');
+    }
+
+    function saveStaff(e) {
+      e.preventDefault();
+      const id = document.getElementById('staffId').value;
+      const payload = {
+        id: id || 'stf-' + Date.now(),
+        name: document.getElementById('staffName').value.trim(),
+        role: document.getElementById('staffRole').value,
+        commSrv: Number(document.getElementById('staffCommSrv').value) || 0,
+        commJwl: Number(document.getElementById('staffCommJwl').value) || 0
+      };
+      if (id) Object.assign(getStaff(id), payload);
+      else state.staff.push(payload);
+      closeModal('modalStaff');
+      saveState();
+      toast('Personal guardado');
+    }
+
+    function openFinanceModal() {
+      document.getElementById('formFinance').reset();
+      document.getElementById('finDate').value = new Date().toISOString().slice(0, 10);
+      openModal('modalFinance');
+    }
+
+    function saveFinance(e) {
+      e.preventDefault();
+      state.finance.push({
+        id: 'fin-' + Date.now(),
+        date: document.getElementById('finDate').value,
+        type: document.getElementById('finType').value,
+        category: document.getElementById('finCategory').value.trim(),
+        amount: Number(document.getElementById('finAmount').value) || 0,
+        desc: document.getElementById('finDesc').value.trim()
+      });
+      closeModal('modalFinance');
+      saveState();
+      toast('Movimiento guardado');
+    }
+
+    function renderFinance() {
+      const from = document.getElementById('finFrom').value;
+      const to = document.getElementById('finTo').value;
+      const fin = state.finance.filter(function(f) { return (!from || f.date >= from) && (!to || f.date <= to); });
+      const out = fin.reduce(function(s, x) { return s + (Number(x.amount) || 0); }, 0);
+      const sales = state.sales.filter(function(s) { return (!from || s.date >= from) && (!to || s.date <= to); }).reduce(function(s, x) { return s + x.qty * x.price; }, 0);
+      const apps = state.appointments.filter(function(a) { return a.status === 'Completada' && (!from || a.dateTime.slice(0, 10) >= from) && (!to || a.dateTime.slice(0, 10) <= to); }).reduce(function(s, a) { return s + calcApp(a).gross; }, 0);
+
+      document.getElementById('financeSummaryCard').innerHTML =
+        '<div class="summary-row"><span>Ingresos citas:</span><span>' + money(apps) + '</span></div>' +
+        '<div class="summary-row"><span>Ventas piezas:</span><span>' + money(sales) + '</span></div>' +
+        '<div class="summary-row"><span>Salidas / Gastos:</span><span class="text-danger">-' + money(out) + '</span></div>' +
+        '<div class="summary-row total"><span>Balance:</span><span class="' + ((apps + sales - out) >= 0 ? 'text-emerald' : 'text-danger') + '">' + money(apps + sales - out) + '</span></div>';
+
+      document.getElementById('financeList').innerHTML = fin.length ? fin.slice().reverse().map(function(f) {
+        return '<div class="item-card"><div class="item-top"><div><div class="item-title">' + f.type + (f.category ? ' · ' + f.category : '') + '</div><div class="item-meta">' + f.date + (f.desc ? ' · ' + f.desc : '') + '</div></div><strong class="text-danger">-' + money(f.amount) + '</strong></div></div>';
+      }).join('') : '<div class="empty-state">Sin movimientos.</div>';
+    }
+
+    function drawBalanceChart(canvasId, year) {
+      const canvas = document.getElementById(canvasId);
+      if (!canvas) return;
+      const ctx = canvas.getContext('2d');
+      const W = canvas.width, H = canvas.height;
+      ctx.clearRect(0, 0, W, H);
+      const months = ['Ene','Feb','Mar','Abr','May','Jun','Jul','Ago','Sep','Oct','Nov','Dic'];
+      const inc = [0,0,0,0,0,0,0,0,0,0,0,0], out = [0,0,0,0,0,0,0,0,0,0,0,0];
+
+      state.appointments.filter(function(a) { return a.status === 'Completada' && a.dateTime && Number(a.dateTime.slice(0, 4)) === year; }).forEach(function(a) {
+        inc[Number(a.dateTime.slice(5, 7)) - 1] += calcApp(a).gross;
+      });
+      state.sales.filter(function(s) { return s.date && Number(s.date.slice(0, 4)) === year; }).forEach(function(s) {
+        inc[Number(s.date.slice(5, 7)) - 1] += s.qty * s.price;
+      });
+      state.finance.filter(function(f) { return f.date && Number(f.date.slice(0, 4)) === year; }).forEach(function(f) {
+        out[Number(f.date.slice(5, 7)) - 1] += Number(f.amount) || 0;
+      });
+
+      const maxVal = Math.max(100, Math.max.apply(null, inc), Math.max.apply(null, out));
+      const padL = 48, padR = 14, padT = 14, padB = 28;
+      const plotW = W - padL - padR, plotH = H - padT - padB;
+      const gw = plotW / 12, bw = Math.max(6, gw * 0.3);
+
+      for (let i = 0; i < 12; i++) {
+        const x = padL + i * gw + gw * 0.15;
+        const h1 = (inc[i] / maxVal) * plotH;
+        const h2 = (out[i] / maxVal) * plotH;
+        ctx.fillStyle = '#10b981';
+        ctx.fillRect(x, padT + plotH - h1, bw, h1);
+        ctx.fillStyle = '#ef4444';
+        ctx.fillRect(x + bw + 3, padT + plotH - h2, bw, h2);
+        ctx.fillStyle = '#98a2b3'; ctx.font = '11px sans-serif';
+        ctx.fillText(months[i], padL + i * gw + gw * 0.2, H - 8);
+      }
+    }
+
+    function renderCharts() {
+      const sel = document.getElementById('chartYearSelect');
+      const curYear = new Date().getFullYear();
+      if (!sel.options.length) {
+        [curYear, curYear - 1].forEach(function(y) {
+          const opt = document.createElement('option');
+          opt.value = y; opt.textContent = y;
+          sel.appendChild(opt);
+        });
+      }
+      const y = Number(sel.value) || curYear;
+      drawBalanceChart('dashBalanceChart', y);
+      drawBalanceChart('finBalanceChart', y);
+    }
+
+    function exportJSON() {
+      const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = 'piercings-identidad-backup-' + new Date().toISOString().slice(0,10) + '.json';
+      a.click();
+    }
+
+    function exportCSV() {
+      const headers = ['Tipo','Fecha','Cliente','Total'];
+      const rows = [];
+      state.appointments.forEach(function(a) { rows.push(['Cita', a.dateTime, '"' + a.clientName + '"', calcApp(a).gross.toFixed(2)].join(',')); });
+      state.sales.forEach(function(s) { rows.push(['Venta', s.date, '"' + s.client + '"', (s.qty * s.price).toFixed(2)].join(',')); });
+      const csv = [headers.join(',')].concat(rows).join(String.fromCharCode(10));
+      const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = 'piercings-identidad-reporte-' + new Date().toISOString().slice(0,10) + '.csv';
+      a.click();
+    }
+
+    function renderAll() {
+      renderDashboard();
+      renderAppointments();
+      renderSales();
+      renderInventory();
+      renderStaff();
+      renderFinance();
+      renderCharts();
+    }
+
+    // Event listeners limpios (100% compatibles con Android WebView)
+    document.addEventListener('click', function(e) {
+      const nav = e.target.closest('[data-tab]');
+      if (nav) { switchTab(nav.dataset.tab); return; }
+
+      const period = e.target.closest('[data-period]');
+      if (period) { setDashPeriod(period.dataset.period); return; }
+
+      const closeBtn = e.target.closest('[data-close]');
+      if (closeBtn) { closeModal(closeBtn.dataset.close); return; }
+
+      const cApp = e.target.closest('[data-complete-app]');
+      if (cApp) { completeApp(cApp.dataset.completeApp); return; }
+
+      const eApp = e.target.closest('[data-edit-app]');
+      if (eApp) { openAppointmentModal(eApp.dataset.editApp); return; }
+
+      const dApp = e.target.closest('[data-del-app]');
+      if (dApp) { state.appointments = state.appointments.filter(function(a) { return a.id !== dApp.dataset.delApp; }); saveState(); toast('Cita eliminada'); return; }
+
+      const addSt = e.target.closest('[data-add-stock]');
+      if (addSt) { adjustStock(addSt.dataset.addStock, 5); return; }
+
+      const incSt = e.target.closest('[data-inc-stock]');
+      if (incSt) { adjustStock(incSt.dataset.incStock, 1); return; }
+
+      const decSt = e.target.closest('[data-dec-stock]');
+      if (decSt) { adjustStock(decSt.dataset.decStock, -1); return; }
+
+      const ePc = e.target.closest('[data-edit-piece]');
+      if (ePc) { openInventoryModal(ePc.dataset.editPiece); return; }
+
+      const dPc = e.target.closest('[data-del-piece]');
+      if (dPc) { state.pieces = state.pieces.filter(function(p) { return p.id !== dPc.dataset.delPiece; }); saveState(); toast('Pieza eliminada'); return; }
+
+      const eStf = e.target.closest('[data-edit-staff]');
+      if (eStf) { openStaffModal(eStf.dataset.editStaff); return; }
+    });
+
+    document.getElementById('btnOpenBackup').addEventListener('click', function() { openModal('modalBackup'); });
+    document.getElementById('btnDashNewApp').addEventListener('click', function() { openAppointmentModal(null); });
+    document.getElementById('btnDashNewSale').addEventListener('click', openSaleModal);
+    document.getElementById('btnDashNewPiece').addEventListener('click', function() { openInventoryModal(null); });
+    document.getElementById('btnDashNewFin').addEventListener('click', openFinanceModal);
+    document.getElementById('btnGoApps').addEventListener('click', function() { switchTab('appointments'); });
+    document.getElementById('btnGoInv').addEventListener('click', function() { switchTab('inventory'); });
+    document.getElementById('btnNewApp').addEventListener('click', function() { openAppointmentModal(null); });
+    document.getElementById('btnNewSale').addEventListener('click', openSaleModal);
+    document.getElementById('btnNewPiece').addEventListener('click', function() { openInventoryModal(null); });
+    document.getElementById('btnNewStaff').addEventListener('click', function() { openStaffModal(null); });
+    document.getElementById('btnNewFin').addEventListener('click', openFinanceModal);
+    document.getElementById('btnAddAppLine').addEventListener('click', function() { addAppLine(null); });
+    document.getElementById('btnExportJSON').addEventListener('click', exportJSON);
+    document.getElementById('btnExportCSV').addEventListener('click', exportCSV);
+
+    document.getElementById('formAppointment').addEventListener('submit', saveAppointment);
+    document.getElementById('formSale').addEventListener('submit', saveSale);
+    document.getElementById('formInventory').addEventListener('submit', saveInventory);
+    document.getElementById('formStaff').addEventListener('submit', saveStaff);
+    document.getElementById('formFinance').addEventListener('submit', saveFinance);
+
+    document.getElementById('filterAppSearch').addEventListener('input', renderAppointments);
+    document.getElementById('filterAppStatus').addEventListener('change', renderAppointments);
+    document.getElementById('filterPieceSearch').addEventListener('input', renderInventory);
+    document.getElementById('filterPieceStock').addEventListener('change', renderInventory);
+    document.getElementById('chartYearSelect').addEventListener('change', renderCharts);
+    document.getElementById('finFrom').addEventListener('change', renderFinance);
+    document.getElementById('finTo').addEventListener('change', renderFinance);
+    document.getElementById('salePieceId').addEventListener('change', onSalePieceChange);
+    document.getElementById('appStaffId').addEventListener('change', updateAppPreview);
+    document.getElementById('appDiscount').addEventListener('input', updateAppPreview);
+    document.getElementById('appLinesContainer').addEventListener('input', updateAppPreview);
+    document.getElementById('appLinesContainer').addEventListener('change', updateAppPreview);
+
+    document.getElementById('inputImportJSON').addEventListener('change', function(e) {
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = function(evt) {
+        try {
+          const data = JSON.parse(evt.target.result);
+          if (data.staff && data.pieces && data.appointments) {
+            state = Object.assign({}, defaultData, data);
+            saveState();
+            closeModal('modalBackup');
+            toast('Respaldo restaurado');
+          }
+        } catch (err) { toast('Archivo JSON inválido'); }
+      };
+      reader.readAsText(file);
+    });
+
+    renderAll();
+  </script>
+</body>
+</html>
